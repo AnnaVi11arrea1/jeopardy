@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeopardy! — Game Manager</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="toast-container" id="toastContainer"></div>
+    <div class="page-wrap">
+        <div class="header">
+            <div class="jeopardy-title">Game Manager</div>
+            <div class="subtitle">View and edit your saved games</div>
+        </div>
+
+        <div style="margin-bottom:1rem; display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+            <a href="/" class="btn btn-ghost">← Back to Lobby</a>
+            <div class="form-group" style="margin:0; flex:1; min-width:160px;">
+                <select id="gameSelector" onchange="loadGame(this.value)">
+                    <option value="">Select a game...</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin:0; min-width:160px;">
+                <select id="modelSelect">
+                    <option value="">Ollama model...</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="gameContent" style="display:none;">
+            <div class="card" style="margin-bottom:1.5rem;">
+                <div
+                    style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+                    <div>
+                        <h2 id="gameTitle" style="margin-bottom:0.25rem;"></h2>
+                        <div id="gameMeta" style="color:var(--gray-300); font-size:0.85rem;"></div>
+                    </div>
+                    <button class="btn btn-danger btn-sm" onclick="deleteCurrentGame()">🗑️ Delete Game</button>
+                </div>
+            </div>
+
+            <div id="categoriesView"></div>
+        </div>
+
+        <div id="emptyState" style="text-align:center; padding:4rem 2rem; color:var(--gray-300);">
+            Select a game above to view and edit its clues.
+        </div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(location.search);
+        let currentGameId = params.get('game') || null;
+        let currentGame = null;
+
+        function toast(msg, type = '') {
+            const c = document.getElementById('toastContainer');
+            const t = document.createElement('div');
+            t.className = 'toast ' + type;
+            t.textContent = msg;
+            c.appendChild(t);
+            setTimeout(() => t.remove(), 3200);
+        }
+
+        async function init() {
+            const [games, models] = await Promise.all([
+                fetch('/api/games').then(r => r.json()),
+                fetch('/api/games/ollama/models').then(r => r.json()).catch(() => [])
+            ]);
+
+            const sel = document.getElementById('gameSelector');
+            sel.innerHTML = '<option value="">Select a game...</option>' +
+                games.map(g => `<option value="${g.id}"${g.id === currentGameId ? ' selected' : ''}>${escHtml(g.name)}</option>`).join('');
+
+            const msel = document.getElementById('modelSelect');
+            msel.innerHTML = models.length
+                ? models.map(m => `<option value="${m}">${m}</option>`).join('')
+                : '<option value="">Ollama not reachable</option>';
+
+            if (currentGameId) loadGame(currentGameId);
+        }
+
+        async function loadGame(id) {
+            if (!id) {
+                document.getElementById('gameContent').style.display = 'none';
+                document.getElementById('emptyState').style.display = 'block';
+                return;
+            }
+            currentGameId = id;
+            history.replaceState({}, '', `/manage.html?game=${id}`);
+
+            const game = await fetch(`/api/games/${id}`).then(r => r.json());
+            currentGame = game;
+
+            document.getElementById('gameTitle').textContent = game.name;
+            document.getElementById('gameMeta').textContent = game.description || '';
+            document.getElementById('gameContent').style.display = 'block';
+            document.getElementById('emptyState').style.display = 'none';
+
+            renderCategories(game);
+        }
+
+        function renderCategories(game) {
+            const container = document.getElementById('categoriesView');
+            container.innerHTML = game.categories.map(cat => `
+        <div class="card" style="margin-bottom:1rem;">
+          <h3 style="color:var(--gold); margin-bottom:1rem;">
+            📂 ${escHtml(cat.name)}
+            <span style="color:var(--gray-300); font-size:0.8rem; font-weight:400; margin-left:0.5rem;">
+              ${cat.questions.length} clues
+            </span>
+          </h3>
+          <div style="display:flex; flex-direction:column; gap:0.75rem;">
+            ${cat.questions.map(q => `
+              <div style="background:rgba(0,0,0,0.2); border-radius:8px; padding:1rem; border:1px solid var(--glass-border);">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap;">
+                  <div style="flex:1; min-width:200px;">
+                    <div style="font-family:'Anton',sans-serif; color:var(--gold); font-size:1.1rem; margin-bottom:0.5rem;">
+                      $${q.value.toLocaleString()}${q.is_daily_double ? ' ⭐ Daily Double' : ''}
+                    </div>
+                    <div style="color:var(--gray-300); font-size:0.8rem; margin-bottom:0.25rem;">
+                      Original: ${escHtml(q.original_question)}
+                    </div>
+                    <div style="color:var(--gray-300); font-size:0.8rem; margin-bottom:0.5rem;">
+                      Answer: <strong style="color:var(--white);">${escHtml(q.answer)}</strong>
+                    </div>
+                    <div id="clue-display-${q.id}" style="font-style:italic; color:var(--white); font-size:0.9rem; line-height:1.5;">
+                      ${escHtml(q.clue)}
+                    </div>
+                    <textarea id="clue-edit-${q.id}" style="display:none; resize:vertical; height:80px; margin-top:0.5rem;"
+                      >${escHtml(q.clue)}</textarea>
+                  </div>
+                  <div style="display:flex; gap:0.5rem; flex-shrink:0;">
+                    <button class="btn btn-ghost btn-sm" onclick="toggleEdit('${q.id}')" id="edit-btn-${q.id}">✏️ Edit</button>
+                    <button class="btn btn-blue btn-sm" onclick="regenClue('${q.id}', '${escHtml(q.original_question)}', '${escHtml(q.answer)}', ${q.value})" 
+                      title="Regenerate with Ollama">🤖 Regen</button>
+                  </div>
+                </div>
+                <div id="save-row-${q.id}" style="display:none; margin-top:0.75rem;">
+                  <button class="btn btn-gold btn-sm" onclick="saveClue('${q.id}')">💾 Save</button>
+                  <button class="btn btn-ghost btn-sm" onclick="cancelEdit('${q.id}')">Cancel</button>
+                </div>
+              </div>`).join('')}
+          </div>
+        </div>`).join('');
+        }
+
+        function toggleEdit(qId) {
+            const display = document.getElementById(`clue-display-${qId}`);
+            const edit = document.getElementById(`clue-edit-${qId}`);
+            const saveRow = document.getElementById(`save-row-${qId}`);
+            const isEditing = edit.style.display !== 'none';
+            display.style.display = isEditing ? '' : 'none';
+            edit.style.display = isEditing ? 'none' : '';
+            saveRow.style.display = isEditing ? 'none' : '';
+            document.getElementById(`edit-btn-${qId}`).textContent = isEditing ? '✏️ Edit' : '↩ Cancel';
+        }
+
+        function cancelEdit(qId) {
+            toggleEdit(qId);
+            const cat = currentGame.categories.flatMap(c => c.questions).find(q => q.id === qId);
+            if (cat) document.getElementById(`clue-edit-${qId}`).value = cat.clue;
+        }
+
+        async function saveClue(qId) {
+            const newClue = document.getElementById(`clue-edit-${qId}`).value.trim();
+            if (!newClue) return;
+            await fetch(`/api/games/${currentGameId}/regen-clue/${qId}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ clue: newClue })
+            });
+            document.getElementById(`clue-display-${qId}`).textContent = newClue;
+            toggleEdit(qId);
+            toast('Clue saved!', 'success');
+        }
+
+        async function regenClue(qId, originalQuestion, answer, value) {
+            const model = document.getElementById('modelSelect').value;
+            if (!model) { toast('Select an Ollama model', 'error'); return; }
+
+            const btn = document.querySelector(`button[onclick*="regenClue('${qId}'"]`);
+            if (btn) { btn.disabled = true; btn.textContent = '⏳'; }
+
+            try {
+                const res = await fetch(`/api/games/${currentGameId}/regen-clue/${qId}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ model })
+                }).then(r => r.json());
+
+                document.getElementById(`clue-display-${qId}`).textContent = res.clue;
+                document.getElementById(`clue-edit-${qId}`).value = res.clue;
+                toast('Clue regenerated!', 'success');
+            } catch {
+                toast('Failed to regenerate', 'error');
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = '🤖 Regen'; }
+            }
+        }
+
+        async function deleteCurrentGame() {
+            if (!confirm(`Delete "${currentGame?.name}"? This cannot be undone.`)) return;
+            await fetch(`/api/games/${currentGameId}`, { method: 'DELETE' });
+            toast('Game deleted', 'error');
+            setTimeout(() => location.href = '/', 800);
+        }
+
+        function escHtml(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,2024 @@
+{
+  "games": [
+    {
+      "id": "69693343-9a16-4128-9579-7b6f425a581c",
+      "name": "CompTIA A+",
+      "description": "Imported from Google Sheets. 209 questions.",
+      "created_at": "2026-02-20T00:15:37.965Z",
+      "categories": [
+        {
+          "id": "ec52c936-a794-453d-b02c-8ed274d0bf49",
+          "game_id": "69693343-9a16-4128-9579-7b6f425a581c",
+          "name": "COMPUTER Hardware",
+          "position": 0,
+          "questions": [
+            {
+              "id": "3b1e9da4-ca04-4d68-8cf0-adb5c1e306ac",
+              "category_id": "ec52c936-a794-453d-b02c-8ed274d0bf49",
+              "value": 200,
+              "clue": "\"This technology standard's top-end speed reaches a whopping 5 gigabits per second\"",
+              "answer": "5 Gbps",
+              "original_question": "What is the maximum speed of USB 3.0?",
+              "is_daily_double": 0
+            },
+            {
+              "id": "f2bb7554-59f8-4766-8f33-76fb1da4d636",
+              "category_id": "ec52c936-a794-453d-b02c-8ed274d0bf49",
+              "value": 400,
+              "clue": "\"This router setting ensures your device's data is transmitted to its final destination on a network.\"",
+              "answer": "default gateway",
+              "original_question": "To communicate with computers on an external network using TCP/IP, your computer needs to be configured with a __________.",
+              "is_daily_double": 0
+            },
+            {
+              "id": "4c19ba59-32c4-416d-884c-c5be8c84c415",
+              "category_id": "ec52c936-a794-453d-b02c-8ed274d0bf49",
+              "value": 600,
+              "clue": "\"A device typically used by cyclists and outdoor enthusiasts to secure valuable gear\"",
+              "answer": "cable lock (or physical laptop lock)",
+              "original_question": "To secure a laptop from theft, use a __________.",
+              "is_daily_double": 0
+            },
+            {
+              "id": "02901f79-a40a-47df-a0fc-54e748a84edf",
+              "category_id": "ec52c936-a794-453d-b02c-8ed274d0bf49",
+              "value": 800,
+              "clue": "\"This device's attachment is often used to deter laptop theft\"",
+              "answer": "cable lock (or physical laptop lock)",
+              "original_question": "To secure a laptop from theft, use a __________.",
+              "is_daily_double": 0
+            }
+          ]
+        },
+        {
+          "id": "fcf27f4f-b3b7-4813-b5e0-e3e1af2946db",
+          "game_id": "69693343-9a16-4128-9579-7b6f425a581c",
+          "name": "NETWORKING",
+          "position": 1,
+          "questions": [
+            {
+              "id": "29e4f5a3-1bbc-44ad-b973-5528e7de4519",
+              "category_id": "fcf27f4f-b3b7-4813-b5e0-e3e1af2946db",
+              "value": 200,
+              "clue": "\"NFC's fastest transmission speed is this kilobit-per-second\"",
+              "answer": "424 Kbps",
+              "original_question": "What is the maximum data rate of NFC?",
+              "is_daily_double": 0
+            },
+            {
+              "id": "69ca1e19-2b17-409d-a0da-9c3cc456e7ad",
+              "category_id": "fcf27f4f-b3b7-4813-b5e0-e3e1af2946db",
+              "value": 400,
+              "clue": "\"This common cabling method for 10BaseT networks supports speeds of up to ten megabits per second.\"",
+              "answer": "twisted‐pair (or UTP), 10 Mbps",
+              "original_question": "A 10BaseT network uses __________ cabling and can transmit data at __________ (speed).",
+              "is_daily_double": 0
+            },
+            {
+              "id": "af6d521a-becc-4ae1-85fb-f8cbe32018a0",
+              "category_id": "fcf27f4f-b3b7-4813-b5e0-e3e1af2946db",
+              "value": 600,
+              "clue": "\"In the EP printing process, these seven stages are crucial for producing high-quality images.\"",
+              "answer": "processing, charging, exposing, developing, transferring, fusing, and cleaning",
+              "original_question": "The seven steps in the EP printing process, in order, are __________.",
+              "is_daily_double": 0
+            },
+            {
+              "id": "5d3ab89d-cece-4a85-a0f8-0f972fff1851",
+              "category_id": "fcf27f4f-b3b7-4813-b5e0-e3e1af2946db",
+              "value": 800,
+              "clue": "\"EP printing process requires seven precise steps, including initial processing and final cleansing.\"",
+              "answer": "processing, charging, exposing, developing, transferring, fusing, and cleaning",
+              "original_question": "The seven steps in the EP printing process, in order, are __________.",
+              "is_daily_double": 0
+            },
+            {
+              "id": "ea2a375c-03e3-434f-9266-039e68ebb3f3",
+              "category_id": "fcf27f4f-b3b7-4813-b5e0-e3e1af2946db",
+              "value": 1000,
+              "clue": "\"A photographic sequence of seven distinct stages, culminating in a permanent image, is defined by these processes\"",
+              "answer": "processing, charging, exposing, developing, transferring, fusing, and cleaning",
+              "original_question": "The seven steps in the EP printing process, in order, are __________.",
+              "is_daily_double": 0
+            }
+          ]
+        },
+        {
+          "id": "dccbeacd-ad12-4549-901f-9debc6444914",
+          "game_id": "69693343-9a16-4128-9579-7b6f425a581c",
+          "name": "PRINTERS AND SCANNERS",
+          "position": 2,
+          "questions": [
+            {
+              "id": "29eb9a13-88a0-4e53-9673-6ac41ee766f3",
+              "category_id": "dccbeacd-ad12-4549-901f-9debc6444914",
+              "value": 200,
+              "clue": "\"High-end computing setups often feature upgraded video systems in these specialized types of PCs\"",
+              "answer": "Graphics/CAD/CAM workstations, audio/video‐editing workstations, gaming PCs",
+              "original_question": "Which three custom PC configuration types should have upgraded video systems?",
+              "is_daily_double": 0
+            },
+            {
+              "id": "09f4983b-884c-4e2b-907b-066e3b7d73af",
+              "category_id": "dccbeacd-ad12-4549-901f-9debc6444914",
+              "value": 400,
+              "clue": "\"This arrangement where one entity manages and provides access to resources, is often seen in network configurations.\"",
+              "answer": "client‐server",
+              "original_question": "A network configured as a domain follows the __________ resource model.",
+              "is_daily_double": 0
+            },
+            {
+              "id": "05d79f3a-bd61-4f02-89a2-ff7ecb434174",
+              "category_id": "dccbeacd-ad12-4549-901f-9debc6444914",
+              "value": 600,
+              "clue": "\"A double-layered DVD's storage capacity is roughly this many gigabytes\"",
+              "answer": "8.5 GB",
+              "original_question": "A DVD‐R SS, DL has how much capacity?",
+              "is_daily_double": 0
+            },
+            {
+              "id": "37af5b0b-c06f-4c3f-93f7-112721ba7e57",
+              "category_id": "dccbeacd-ad12-4549-901f-9debc6444914",
+              "value": 800,
+              "clue": "\"This digital storage format can hold up to 8.5 GB of data\"",
+              "answer": "8.5 GB",
+              "original_question": "A DVD‐R SS, DL has how much capacity?",
+              "is_daily_double": 0
+            }
+          ]
+        },
+        {
+          "id": "a3308feb-ce58-4d96-9bd0-af01aba8c0f4",
+          "game_id": "69693343-9a16-4128-9579-7b6f425a581c",
+          "name": "SMART HOME and CONSUMER ELECTRONICS",
+          "position": 3,
+          "questions": [
+            {
+              "id": "648337d8-11ad-49be-8510-a5cbea830167",
+              "category_id": "a3308feb-ce58-4d96-9bd0-af01aba8c0f4",
+              "value": 200,
+              "clue": "\"E.SATA storage interface designation often used on desktop computers and laptops\"",
+              "answer": "External",
+              "original_question": "The e in eSATA stands for __________.",
+              "is_daily_double": 0
+            },
+            {
+              "id": "e9f2e8f3-8561-405a-8378-d51f228ded09",
+              "category_id": "a3308feb-ce58-4d96-9bd0-af01aba8c0f4",
+              "value": 400,
+              "clue": "\"These diminutive module types serve as interim connectors for laptop storage\"",
+              "answer": "SODIMM and MicroDIMM",
+              "original_question": "What are the two most common types of memory packaging for laptops?",
+              "is_daily_double": 0
+            },
+            {
+              "id": "350ef703-57d8-4807-b7c9-a1814cf42902",
+              "category_id": "a3308feb-ce58-4d96-9bd0-af01aba8c0f4",
+              "value": 600,
+              "clue": "\"This device's operational speed often exceeds 5,000 revolutions per minute\"",
+              "answer": "5400 rpm, 7,200 rpm, 10,000 rpm, 12,000 rpm, and 15,000 rpm",
+              "original_question": "Name one of the common rotational speeds of a magnetic hard drive.",
+              "is_daily_double": 0
+            },
+            {
+              "id": "1a3d3810-1f49-4711-bf56-782e1c87e4a9",
+              "category_id": "a3308feb-ce58-4d96-9bd0-af01aba8c0f4",
+              "value": 800,
+              "clue": "\"This common rotational speed of magnetic hard drives is among those listed in your answer.\"",
+              "answer": "5400 rpm, 7,200 rpm, 10,000 rpm, 12,000 rpm, and 15,000 rpm",
+              "original_question": "Name one of the common rotational speeds of a magnetic hard drive.",
+              "is_daily_double": 1
+            }
+          ]
+        },
+        {
+          "id": "c784e68a-199b-4462-a9c6-85c4edf40f10",
+          "game_id": "69693343-9a16-4128-9579-7b6f425a581c",
+          "name": " SOFTWARE and OPERATING SYSTEMS",
+          "position": 4,
+          "questions": [
+            {
+              "id": "b6b840f9-eb8c-42ac-9c26-17755af60f1e",
+              "category_id": "c784e68a-199b-4462-a9c6-85c4edf40f10",
+              "value": 200,
+              "clue": "\"This technology enables hot-swappable components, allowing drivers to insert and remove devices without shutting down the system.\"",
+              "answer": "Hot‐swappable",
+              "original_question": "__________ drives can be inserted and removed without tuning off the system.",
+              "is_daily_double": 0
+            },
+            {
+              "id": "36ba6a16-bd85-4d16-b0f0-8c4dce87e5eb",
+              "category_id": "c784e68a-199b-4462-a9c6-85c4edf40f10",
+              "value": 400,
+              "clue": "\"This numerical code embedded in your mobile device identifies you to cellular networks worldwide\"",
+              "answer": "International mobile subscriber identity, which identifies a specific mobile user and their network",
+              "original_question": "What is IMSI?",
+              "is_daily_double": 0
+            },
+            {
+              "id": "06d72410-7748-4332-894c-421a3a37dd73",
+              "category_id": "c784e68a-199b-4462-a9c6-85c4edf40f10",
+              "value": 600,
+              "clue": "\"A unique identifier assigned to a mobile device by its network operator.\"",
+              "answer": "International mobile subscriber identity, which identifies a specific mobile user and their network",
+              "original_question": "What is IMSI?",
+              "is_daily_double": 0
+            },
+            {
+              "id": "152eed0a-950b-4a7d-babc-288d868c432b",
+              "category_id": "c784e68a-199b-4462-a9c6-85c4edf40f10",
+              "value": 800,
+              "clue": "This intricate procedure involves recalibrating the printer's nozzles to optimal alignment, ensuring the ink flows consistently and vibrantly across new cartridges.",
+              "answer": "printhead alignment",
+              "original_question": "The process that an inkjet printer goes through a new print cartridge is installed is called __________.",
+              "is_daily_double": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "ec52c936-a794-453d-b02c-8ed274d0bf49",
+      "game_id": "69693343-9a16-4128-9579-7b6f425a581c",
+      "name": "COMPUTER Hardware",
+      "position": 0,
+      "questions": [
+        {
+          "id": "3b1e9da4-ca04-4d68-8cf0-adb5c1e306ac",
+          "category_id": "ec52c936-a794-453d-b02c-8ed274d0bf49",
+          "value": 200,
+          "clue": "\"This technology standard's top-end speed reaches a whopping 5 gigabits per second\"",
+          "answer": "5 Gbps",
+          "original_question": "What is the maximum speed of USB 3.0?",
+          "is_daily_double": 0
+        },
+        {
+          "id": "f2bb7554-59f8-4766-8f33-76fb1da4d636",
+          "category_id": "ec52c936-a794-453d-b02c-8ed274d0bf49",
+          "value": 400,
+          "clue": "\"This router setting ensures your device's data is transmitted to its final destination on a network.\"",
+          "answer": "default gateway",
+          "original_question": "To communicate with computers on an external network using TCP/IP, your computer needs to be configured with a __________.",
+          "is_daily_double": 0
+        },
+        {
+          "id": "4c19ba59-32c4-416d-884c-c5be8c84c415",
+          "category_id": "ec52c936-a794-453d-b02c-8ed274d0bf49",
+          "value": 600,
+          "clue": "\"A device typically used by cyclists and outdoor enthusiasts to secure valuable gear\"",
+          "answer": "cable lock (or physical laptop lock)",
+          "original_question": "To secure a laptop from theft, use a __________.",
+          "is_daily_double": 0
+        },
+        {
+          "id": "02901f79-a40a-47df-a0fc-54e748a84edf",
+          "category_id": "ec52c936-a794-453d-b02c-8ed274d0bf49",
+          "value": 800,
+          "clue": "\"This device's attachment is often used to deter laptop theft\"",
+          "answer": "cable lock (or physical laptop lock)",
+          "original_question": "To secure a laptop from theft, use a __________.",
+          "is_daily_double": 0
+        }
+      ]
+    },
+    {
+      "id": "fcf27f4f-b3b7-4813-b5e0-e3e1af2946db",
+      "game_id": "69693343-9a16-4128-9579-7b6f425a581c",
+      "name": "NETWORKING",
+      "position": 1,
+      "questions": [
+        {
+          "id": "29e4f5a3-1bbc-44ad-b973-5528e7de4519",
+          "category_id": "fcf27f4f-b3b7-4813-b5e0-e3e1af2946db",
+          "value": 200,
+          "clue": "\"NFC's fastest transmission speed is this kilobit-per-second\"",
+          "answer": "424 Kbps",
+          "original_question": "What is the maximum data rate of NFC?",
+          "is_daily_double": 0
+        },
+        {
+          "id": "69ca1e19-2b17-409d-a0da-9c3cc456e7ad",
+          "category_id": "fcf27f4f-b3b7-4813-b5e0-e3e1af2946db",
+          "value": 400,
+          "clue": "\"This common cabling method for 10BaseT networks supports speeds of up to ten megabits per second.\"",
+          "answer": "twisted‐pair (or UTP), 10 Mbps",
+          "original_question": "A 10BaseT network uses __________ cabling and can transmit data at __________ (speed).",
+          "is_daily_double": 0
+        },
+        {
+          "id": "af6d521a-becc-4ae1-85fb-f8cbe32018a0",
+          "category_id": "fcf27f4f-b3b7-4813-b5e0-e3e1af2946db",
+          "value": 600,
+          "clue": "\"In the EP printing process, these seven stages are crucial for producing high-quality images.\"",
+          "answer": "processing, charging, exposing, developing, transferring, fusing, and cleaning",
+          "original_question": "The seven steps in the EP printing process, in order, are __________.",
+          "is_daily_double": 0
+        },
+        {
+          "id": "5d3ab89d-cece-4a85-a0f8-0f972fff1851",
+          "category_id": "fcf27f4f-b3b7-4813-b5e0-e3e1af2946db",
+          "value": 800,
+          "clue": "\"EP printing process requires seven precise steps, including initial processing and final cleansing.\"",
+          "answer": "processing, charging, exposing, developing, transferring, fusing, and cleaning",
+          "original_question": "The seven steps in the EP printing process, in order, are __________.",
+          "is_daily_double": 0
+        },
+        {
+          "id": "ea2a375c-03e3-434f-9266-039e68ebb3f3",
+          "category_id": "fcf27f4f-b3b7-4813-b5e0-e3e1af2946db",
+          "value": 1000,
+          "clue": "\"A photographic sequence of seven distinct stages, culminating in a permanent image, is defined by these processes\"",
+          "answer": "processing, charging, exposing, developing, transferring, fusing, and cleaning",
+          "original_question": "The seven steps in the EP printing process, in order, are __________.",
+          "is_daily_double": 0
+        }
+      ]
+    },
+    {
+      "id": "dccbeacd-ad12-4549-901f-9debc6444914",
+      "game_id": "69693343-9a16-4128-9579-7b6f425a581c",
+      "name": "PRINTERS AND SCANNERS",
+      "position": 2,
+      "questions": [
+        {
+          "id": "29eb9a13-88a0-4e53-9673-6ac41ee766f3",
+          "category_id": "dccbeacd-ad12-4549-901f-9debc6444914",
+          "value": 200,
+          "clue": "\"High-end computing setups often feature upgraded video systems in these specialized types of PCs\"",
+          "answer": "Graphics/CAD/CAM workstations, audio/video‐editing workstations, gaming PCs",
+          "original_question": "Which three custom PC configuration types should have upgraded video systems?",
+          "is_daily_double": 0
+        },
+        {
+          "id": "09f4983b-884c-4e2b-907b-066e3b7d73af",
+          "category_id": "dccbeacd-ad12-4549-901f-9debc6444914",
+          "value": 400,
+          "clue": "\"This arrangement where one entity manages and provides access to resources, is often seen in network configurations.\"",
+          "answer": "client‐server",
+          "original_question": "A network configured as a domain follows the __________ resource model.",
+          "is_daily_double": 0
+        },
+        {
+          "id": "05d79f3a-bd61-4f02-89a2-ff7ecb434174",
+          "category_id": "dccbeacd-ad12-4549-901f-9debc6444914",
+          "value": 600,
+          "clue": "\"A double-layered DVD's storage capacity is roughly this many gigabytes\"",
+          "answer": "8.5 GB",
+          "original_question": "A DVD‐R SS, DL has how much capacity?",
+          "is_daily_double": 0
+        },
+        {
+          "id": "37af5b0b-c06f-4c3f-93f7-112721ba7e57",
+          "category_id": "dccbeacd-ad12-4549-901f-9debc6444914",
+          "value": 800,
+          "clue": "\"This digital storage format can hold up to 8.5 GB of data\"",
+          "answer": "8.5 GB",
+          "original_question": "A DVD‐R SS, DL has how much capacity?",
+          "is_daily_double": 0
+        }
+      ]
+    },
+    {
+      "id": "a3308feb-ce58-4d96-9bd0-af01aba8c0f4",
+      "game_id": "69693343-9a16-4128-9579-7b6f425a581c",
+      "name": "SMART HOME and CONSUMER ELECTRONICS",
+      "position": 3,
+      "questions": [
+        {
+          "id": "648337d8-11ad-49be-8510-a5cbea830167",
+          "category_id": "a3308feb-ce58-4d96-9bd0-af01aba8c0f4",
+          "value": 200,
+          "clue": "\"E.SATA storage interface designation often used on desktop computers and laptops\"",
+          "answer": "External",
+          "original_question": "The e in eSATA stands for __________.",
+          "is_daily_double": 0
+        },
+        {
+          "id": "e9f2e8f3-8561-405a-8378-d51f228ded09",
+          "category_id": "a3308feb-ce58-4d96-9bd0-af01aba8c0f4",
+          "value": 400,
+          "clue": "\"These diminutive module types serve as interim connectors for laptop storage\"",
+          "answer": "SODIMM and MicroDIMM",
+          "original_question": "What are the two most common types of memory packaging for laptops?",
+          "is_daily_double": 0
+        },
+        {
+          "id": "350ef703-57d8-4807-b7c9-a1814cf42902",
+          "category_id": "a3308feb-ce58-4d96-9bd0-af01aba8c0f4",
+          "value": 600,
+          "clue": "\"This device's operational speed often exceeds 5,000 revolutions per minute\"",
+          "answer": "5400 rpm, 7,200 rpm, 10,000 rpm, 12,000 rpm, and 15,000 rpm",
+          "original_question": "Name one of the common rotational speeds of a magnetic hard drive.",
+          "is_daily_double": 0
+        },
+        {
+          "id": "1a3d3810-1f49-4711-bf56-782e1c87e4a9",
+          "category_id": "a3308feb-ce58-4d96-9bd0-af01aba8c0f4",
+          "value": 800,
+          "clue": "\"This common rotational speed of magnetic hard drives is among those listed in your answer.\"",
+          "answer": "5400 rpm, 7,200 rpm, 10,000 rpm, 12,000 rpm, and 15,000 rpm",
+          "original_question": "Name one of the common rotational speeds of a magnetic hard drive.",
+          "is_daily_double": 1
+        }
+      ]
+    },
+    {
+      "id": "c784e68a-199b-4462-a9c6-85c4edf40f10",
+      "game_id": "69693343-9a16-4128-9579-7b6f425a581c",
+      "name": " SOFTWARE and OPERATING SYSTEMS",
+      "position": 4,
+      "questions": [
+        {
+          "id": "b6b840f9-eb8c-42ac-9c26-17755af60f1e",
+          "category_id": "c784e68a-199b-4462-a9c6-85c4edf40f10",
+          "value": 200,
+          "clue": "\"This technology enables hot-swappable components, allowing drivers to insert and remove devices without shutting down the system.\"",
+          "answer": "Hot‐swappable",
+          "original_question": "__________ drives can be inserted and removed without tuning off the system.",
+          "is_daily_double": 0
+        },
+        {
+          "id": "36ba6a16-bd85-4d16-b0f0-8c4dce87e5eb",
+          "category_id": "c784e68a-199b-4462-a9c6-85c4edf40f10",
+          "value": 400,
+          "clue": "\"This numerical code embedded in your mobile device identifies you to cellular networks worldwide\"",
+          "answer": "International mobile subscriber identity, which identifies a specific mobile user and their network",
+          "original_question": "What is IMSI?",
+          "is_daily_double": 0
+        },
+        {
+          "id": "06d72410-7748-4332-894c-421a3a37dd73",
+          "category_id": "c784e68a-199b-4462-a9c6-85c4edf40f10",
+          "value": 600,
+          "clue": "\"A unique identifier assigned to a mobile device by its network operator.\"",
+          "answer": "International mobile subscriber identity, which identifies a specific mobile user and their network",
+          "original_question": "What is IMSI?",
+          "is_daily_double": 0
+        },
+        {
+          "id": "152eed0a-950b-4a7d-babc-288d868c432b",
+          "category_id": "c784e68a-199b-4462-a9c6-85c4edf40f10",
+          "value": 800,
+          "clue": "This intricate procedure involves recalibrating the printer's nozzles to optimal alignment, ensuring the ink flows consistently and vibrantly across new cartridges.",
+          "answer": "printhead alignment",
+          "original_question": "The process that an inkjet printer goes through a new print cartridge is installed is called __________.",
+          "is_daily_double": 0
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "3b1e9da4-ca04-4d68-8cf0-adb5c1e306ac",
+      "category_id": "ec52c936-a794-453d-b02c-8ed274d0bf49",
+      "value": 200,
+      "clue": "\"This technology standard's top-end speed reaches a whopping 5 gigabits per second\"",
+      "answer": "5 Gbps",
+      "original_question": "What is the maximum speed of USB 3.0?",
+      "is_daily_double": 0
+    },
+    {
+      "id": "f2bb7554-59f8-4766-8f33-76fb1da4d636",
+      "category_id": "ec52c936-a794-453d-b02c-8ed274d0bf49",
+      "value": 400,
+      "clue": "\"This router setting ensures your device's data is transmitted to its final destination on a network.\"",
+      "answer": "default gateway",
+      "original_question": "To communicate with computers on an external network using TCP/IP, your computer needs to be configured with a __________.",
+      "is_daily_double": 0
+    },
+    {
+      "id": "4c19ba59-32c4-416d-884c-c5be8c84c415",
+      "category_id": "ec52c936-a794-453d-b02c-8ed274d0bf49",
+      "value": 600,
+      "clue": "\"A device typically used by cyclists and outdoor enthusiasts to secure valuable gear\"",
+      "answer": "cable lock (or physical laptop lock)",
+      "original_question": "To secure a laptop from theft, use a __________.",
+      "is_daily_double": 0
+    },
+    {
+      "id": "02901f79-a40a-47df-a0fc-54e748a84edf",
+      "category_id": "ec52c936-a794-453d-b02c-8ed274d0bf49",
+      "value": 800,
+      "clue": "\"This device's attachment is often used to deter laptop theft\"",
+      "answer": "cable lock (or physical laptop lock)",
+      "original_question": "To secure a laptop from theft, use a __________.",
+      "is_daily_double": 0
+    },
+    {
+      "id": "29e4f5a3-1bbc-44ad-b973-5528e7de4519",
+      "category_id": "fcf27f4f-b3b7-4813-b5e0-e3e1af2946db",
+      "value": 200,
+      "clue": "\"NFC's fastest transmission speed is this kilobit-per-second\"",
+      "answer": "424 Kbps",
+      "original_question": "What is the maximum data rate of NFC?",
+      "is_daily_double": 0
+    },
+    {
+      "id": "69ca1e19-2b17-409d-a0da-9c3cc456e7ad",
+      "category_id": "fcf27f4f-b3b7-4813-b5e0-e3e1af2946db",
+      "value": 400,
+      "clue": "\"This common cabling method for 10BaseT networks supports speeds of up to ten megabits per second.\"",
+      "answer": "twisted‐pair (or UTP), 10 Mbps",
+      "original_question": "A 10BaseT network uses __________ cabling and can transmit data at __________ (speed).",
+      "is_daily_double": 0
+    },
+    {
+      "id": "af6d521a-becc-4ae1-85fb-f8cbe32018a0",
+      "category_id": "fcf27f4f-b3b7-4813-b5e0-e3e1af2946db",
+      "value": 600,
+      "clue": "\"In the EP printing process, these seven stages are crucial for producing high-quality images.\"",
+      "answer": "processing, charging, exposing, developing, transferring, fusing, and cleaning",
+      "original_question": "The seven steps in the EP printing process, in order, are __________.",
+      "is_daily_double": 0
+    },
+    {
+      "id": "5d3ab89d-cece-4a85-a0f8-0f972fff1851",
+      "category_id": "fcf27f4f-b3b7-4813-b5e0-e3e1af2946db",
+      "value": 800,
+      "clue": "\"EP printing process requires seven precise steps, including initial processing and final cleansing.\"",
+      "answer": "processing, charging, exposing, developing, transferring, fusing, and cleaning",
+      "original_question": "The seven steps in the EP printing process, in order, are __________.",
+      "is_daily_double": 0
+    },
+    {
+      "id": "ea2a375c-03e3-434f-9266-039e68ebb3f3",
+      "category_id": "fcf27f4f-b3b7-4813-b5e0-e3e1af2946db",
+      "value": 1000,
+      "clue": "\"A photographic sequence of seven distinct stages, culminating in a permanent image, is defined by these processes\"",
+      "answer": "processing, charging, exposing, developing, transferring, fusing, and cleaning",
+      "original_question": "The seven steps in the EP printing process, in order, are __________.",
+      "is_daily_double": 0
+    },
+    {
+      "id": "29eb9a13-88a0-4e53-9673-6ac41ee766f3",
+      "category_id": "dccbeacd-ad12-4549-901f-9debc6444914",
+      "value": 200,
+      "clue": "\"High-end computing setups often feature upgraded video systems in these specialized types of PCs\"",
+      "answer": "Graphics/CAD/CAM workstations, audio/video‐editing workstations, gaming PCs",
+      "original_question": "Which three custom PC configuration types should have upgraded video systems?",
+      "is_daily_double": 0
+    },
+    {
+      "id": "09f4983b-884c-4e2b-907b-066e3b7d73af",
+      "category_id": "dccbeacd-ad12-4549-901f-9debc6444914",
+      "value": 400,
+      "clue": "\"This arrangement where one entity manages and provides access to resources, is often seen in network configurations.\"",
+      "answer": "client‐server",
+      "original_question": "A network configured as a domain follows the __________ resource model.",
+      "is_daily_double": 0
+    },
+    {
+      "id": "05d79f3a-bd61-4f02-89a2-ff7ecb434174",
+      "category_id": "dccbeacd-ad12-4549-901f-9debc6444914",
+      "value": 600,
+      "clue": "\"A double-layered DVD's storage capacity is roughly this many gigabytes\"",
+      "answer": "8.5 GB",
+      "original_question": "A DVD‐R SS, DL has how much capacity?",
+      "is_daily_double": 0
+    },
+    {
+      "id": "37af5b0b-c06f-4c3f-93f7-112721ba7e57",
+      "category_id": "dccbeacd-ad12-4549-901f-9debc6444914",
+      "value": 800,
+      "clue": "\"This digital storage format can hold up to 8.5 GB of data\"",
+      "answer": "8.5 GB",
+      "original_question": "A DVD‐R SS, DL has how much capacity?",
+      "is_daily_double": 0
+    },
+    {
+      "id": "648337d8-11ad-49be-8510-a5cbea830167",
+      "category_id": "a3308feb-ce58-4d96-9bd0-af01aba8c0f4",
+      "value": 200,
+      "clue": "\"E.SATA storage interface designation often used on desktop computers and laptops\"",
+      "answer": "External",
+      "original_question": "The e in eSATA stands for __________.",
+      "is_daily_double": 0
+    },
+    {
+      "id": "e9f2e8f3-8561-405a-8378-d51f228ded09",
+      "category_id": "a3308feb-ce58-4d96-9bd0-af01aba8c0f4",
+      "value": 400,
+      "clue": "\"These diminutive module types serve as interim connectors for laptop storage\"",
+      "answer": "SODIMM and MicroDIMM",
+      "original_question": "What are the two most common types of memory packaging for laptops?",
+      "is_daily_double": 0
+    },
+    {
+      "id": "350ef703-57d8-4807-b7c9-a1814cf42902",
+      "category_id": "a3308feb-ce58-4d96-9bd0-af01aba8c0f4",
+      "value": 600,
+      "clue": "\"This device's operational speed often exceeds 5,000 revolutions per minute\"",
+      "answer": "5400 rpm, 7,200 rpm, 10,000 rpm, 12,000 rpm, and 15,000 rpm",
+      "original_question": "Name one of the common rotational speeds of a magnetic hard drive.",
+      "is_daily_double": 0
+    },
+    {
+      "id": "1a3d3810-1f49-4711-bf56-782e1c87e4a9",
+      "category_id": "a3308feb-ce58-4d96-9bd0-af01aba8c0f4",
+      "value": 800,
+      "clue": "\"This common rotational speed of magnetic hard drives is among those listed in your answer.\"",
+      "answer": "5400 rpm, 7,200 rpm, 10,000 rpm, 12,000 rpm, and 15,000 rpm",
+      "original_question": "Name one of the common rotational speeds of a magnetic hard drive.",
+      "is_daily_double": 1
+    },
+    {
+      "id": "b6b840f9-eb8c-42ac-9c26-17755af60f1e",
+      "category_id": "c784e68a-199b-4462-a9c6-85c4edf40f10",
+      "value": 200,
+      "clue": "\"This technology enables hot-swappable components, allowing drivers to insert and remove devices without shutting down the system.\"",
+      "answer": "Hot‐swappable",
+      "original_question": "__________ drives can be inserted and removed without tuning off the system.",
+      "is_daily_double": 0
+    },
+    {
+      "id": "36ba6a16-bd85-4d16-b0f0-8c4dce87e5eb",
+      "category_id": "c784e68a-199b-4462-a9c6-85c4edf40f10",
+      "value": 400,
+      "clue": "\"This numerical code embedded in your mobile device identifies you to cellular networks worldwide\"",
+      "answer": "International mobile subscriber identity, which identifies a specific mobile user and their network",
+      "original_question": "What is IMSI?",
+      "is_daily_double": 0
+    },
+    {
+      "id": "06d72410-7748-4332-894c-421a3a37dd73",
+      "category_id": "c784e68a-199b-4462-a9c6-85c4edf40f10",
+      "value": 600,
+      "clue": "\"A unique identifier assigned to a mobile device by its network operator.\"",
+      "answer": "International mobile subscriber identity, which identifies a specific mobile user and their network",
+      "original_question": "What is IMSI?",
+      "is_daily_double": 0
+    },
+    {
+      "id": "152eed0a-950b-4a7d-babc-288d868c432b",
+      "category_id": "c784e68a-199b-4462-a9c6-85c4edf40f10",
+      "value": 800,
+      "clue": "This intricate procedure involves recalibrating the printer's nozzles to optimal alignment, ensuring the ink flows consistently and vibrantly across new cartridges.",
+      "answer": "printhead alignment",
+      "original_question": "The process that an inkjet printer goes through a new print cartridge is installed is called __________.",
+      "is_daily_double": 0
+    }
+  ],
+  "sessions": [
+    {
+      "id": "f4477c89-2aa7-4409-a8b4-f66e4959e94b",
+      "game_id": "23e31dbd-c61a-4132-a1d7-a3ccedf5baf4",
+      "teams": [
+        {
+          "name": "John",
+          "color": "#fa0000",
+          "score": 0
+        },
+        {
+          "name": "Anna",
+          "color": "#3bf748",
+          "score": 0
+        }
+      ],
+      "board_state": {
+        "ab400ae6-9f82-463a-a583-1e6ce465c7c3": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "f1e838e4-f067-4bcc-a4ac-44aa32ba8781": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "31758cf8-11ac-4ab0-9c39-ff86be734138": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "a1cf86b4-22d1-4647-8c47-e79a45a039ba": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "8f8f4b2d-7d64-4158-a8b3-1d1f9e3516e4": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "f9681524-1550-440b-b97e-dcbb73882297": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "ec5ce131-8ad4-456c-ab33-4f5a164b7358": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "81778ba9-e9c9-4329-bc10-f790d7aa15c2": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "9ad4d5f7-52f5-4a5f-a0ce-0e0de9053cc2": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "034a5189-31f6-491a-9fc7-3d7b3baf773c": {
+          "answered": false,
+          "answeredBy": null
+        }
+      },
+      "current_clue_id": null,
+      "phase": "board",
+      "final_question": null,
+      "final_answer": null,
+      "created_at": "2026-02-19T23:01:47.344Z"
+    },
+    {
+      "id": "b787c907-c6ad-4c65-9b49-40b30a66862d",
+      "game_id": "72112cb1-e46d-43ca-ac72-1d3432108a44",
+      "teams": [
+        {
+          "name": "John",
+          "color": "#ff0000",
+          "score": 0
+        },
+        {
+          "name": "Anna",
+          "color": "#00ff2a",
+          "score": 0
+        }
+      ],
+      "board_state": {
+        "bda7c1cb-c93e-4039-900b-3a357bee8a8e": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "07f54b92-7197-4cc4-9751-6adaea86adf1": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "45039f19-3a1d-478f-8be9-39abcec08716": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "26d8723e-6f73-4bde-b81e-8941603be0fd": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "251512ac-4f80-4915-bc52-e387728a69b4": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "766a755d-551a-442a-afec-06165983b75d": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d1a305eb-b352-4f46-85c1-1ca6f63a0e09": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "661b1af2-d9ca-4ccb-a604-9e21b029eaf8": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d6b9d8ef-bbf6-44a4-bd5e-55850462a935": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "5a25dbe0-3c58-4efe-9186-880a0556b674": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "779253d0-a676-48e9-bd9a-d2283676e846": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "3a4b583c-8a2b-46b3-bba3-975d5aa8e5f3": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "da9edb00-79a9-4370-9bb6-cf001c776ad8": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "3a245641-46fc-413e-a77a-88352a23d7ac": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "1686ff18-7bcb-4c40-b7d9-0c96e489908e": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "65eae8b2-2575-4194-bdf5-e2b71e8f55b7": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "cf407c9c-fe97-4784-a3d2-50ddacf16be7": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d97be290-4b88-4e85-9d9f-29b8e27fedb0": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "fb00e2f0-78d7-42ba-ae8f-06f404fdd200": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "eb51f025-309d-481c-a89a-7b0ce86770ae": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "695068e4-85ed-4240-aebb-b1a01a3ea012": {
+          "answered": false,
+          "answeredBy": null
+        }
+      },
+      "current_clue_id": null,
+      "phase": "board",
+      "final_question": null,
+      "final_answer": null,
+      "created_at": "2026-02-19T23:17:32.972Z"
+    },
+    {
+      "id": "8cc321d7-fd5b-41a0-97d6-61030ba3a8dc",
+      "game_id": "72112cb1-e46d-43ca-ac72-1d3432108a44",
+      "teams": [
+        {
+          "name": "John",
+          "color": "#EF4444",
+          "score": 0
+        },
+        {
+          "name": "Anna",
+          "color": "#3B82F6",
+          "score": 0
+        }
+      ],
+      "board_state": {
+        "bda7c1cb-c93e-4039-900b-3a357bee8a8e": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "07f54b92-7197-4cc4-9751-6adaea86adf1": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "45039f19-3a1d-478f-8be9-39abcec08716": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "26d8723e-6f73-4bde-b81e-8941603be0fd": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "251512ac-4f80-4915-bc52-e387728a69b4": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "766a755d-551a-442a-afec-06165983b75d": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d1a305eb-b352-4f46-85c1-1ca6f63a0e09": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "661b1af2-d9ca-4ccb-a604-9e21b029eaf8": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d6b9d8ef-bbf6-44a4-bd5e-55850462a935": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "5a25dbe0-3c58-4efe-9186-880a0556b674": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "779253d0-a676-48e9-bd9a-d2283676e846": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "3a4b583c-8a2b-46b3-bba3-975d5aa8e5f3": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "da9edb00-79a9-4370-9bb6-cf001c776ad8": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "3a245641-46fc-413e-a77a-88352a23d7ac": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "1686ff18-7bcb-4c40-b7d9-0c96e489908e": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "65eae8b2-2575-4194-bdf5-e2b71e8f55b7": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "cf407c9c-fe97-4784-a3d2-50ddacf16be7": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d97be290-4b88-4e85-9d9f-29b8e27fedb0": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "fb00e2f0-78d7-42ba-ae8f-06f404fdd200": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "eb51f025-309d-481c-a89a-7b0ce86770ae": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "695068e4-85ed-4240-aebb-b1a01a3ea012": {
+          "answered": false,
+          "answeredBy": null
+        }
+      },
+      "current_clue_id": null,
+      "phase": "board",
+      "final_question": null,
+      "final_answer": null,
+      "created_at": "2026-02-19T23:39:23.263Z"
+    },
+    {
+      "id": "d1cfd9c6-6655-467d-ae59-39230b131947",
+      "game_id": "72112cb1-e46d-43ca-ac72-1d3432108a44",
+      "teams": [
+        {
+          "name": "Team 1",
+          "color": "#EF4444",
+          "score": 0
+        },
+        {
+          "name": "Team 2",
+          "color": "#3B82F6",
+          "score": 0
+        }
+      ],
+      "board_state": {
+        "bda7c1cb-c93e-4039-900b-3a357bee8a8e": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "07f54b92-7197-4cc4-9751-6adaea86adf1": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "45039f19-3a1d-478f-8be9-39abcec08716": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "26d8723e-6f73-4bde-b81e-8941603be0fd": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "251512ac-4f80-4915-bc52-e387728a69b4": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "766a755d-551a-442a-afec-06165983b75d": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d1a305eb-b352-4f46-85c1-1ca6f63a0e09": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "661b1af2-d9ca-4ccb-a604-9e21b029eaf8": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d6b9d8ef-bbf6-44a4-bd5e-55850462a935": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "5a25dbe0-3c58-4efe-9186-880a0556b674": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "779253d0-a676-48e9-bd9a-d2283676e846": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "3a4b583c-8a2b-46b3-bba3-975d5aa8e5f3": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "da9edb00-79a9-4370-9bb6-cf001c776ad8": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "3a245641-46fc-413e-a77a-88352a23d7ac": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "1686ff18-7bcb-4c40-b7d9-0c96e489908e": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "65eae8b2-2575-4194-bdf5-e2b71e8f55b7": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "cf407c9c-fe97-4784-a3d2-50ddacf16be7": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d97be290-4b88-4e85-9d9f-29b8e27fedb0": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "fb00e2f0-78d7-42ba-ae8f-06f404fdd200": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "eb51f025-309d-481c-a89a-7b0ce86770ae": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "695068e4-85ed-4240-aebb-b1a01a3ea012": {
+          "answered": false,
+          "answeredBy": null
+        }
+      },
+      "current_clue_id": null,
+      "phase": "board",
+      "final_question": null,
+      "final_answer": null,
+      "created_at": "2026-02-19T23:41:28.975Z"
+    },
+    {
+      "id": "99e4f72b-cf44-4692-98e3-c212b9b99c23",
+      "game_id": "72112cb1-e46d-43ca-ac72-1d3432108a44",
+      "teams": [
+        {
+          "name": "Team 1",
+          "color": "#EF4444",
+          "score": 0
+        },
+        {
+          "name": "Team 2",
+          "color": "#3B82F6",
+          "score": 0
+        }
+      ],
+      "board_state": {
+        "bda7c1cb-c93e-4039-900b-3a357bee8a8e": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "07f54b92-7197-4cc4-9751-6adaea86adf1": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "45039f19-3a1d-478f-8be9-39abcec08716": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "26d8723e-6f73-4bde-b81e-8941603be0fd": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "251512ac-4f80-4915-bc52-e387728a69b4": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "766a755d-551a-442a-afec-06165983b75d": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d1a305eb-b352-4f46-85c1-1ca6f63a0e09": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "661b1af2-d9ca-4ccb-a604-9e21b029eaf8": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d6b9d8ef-bbf6-44a4-bd5e-55850462a935": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "5a25dbe0-3c58-4efe-9186-880a0556b674": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "779253d0-a676-48e9-bd9a-d2283676e846": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "3a4b583c-8a2b-46b3-bba3-975d5aa8e5f3": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "da9edb00-79a9-4370-9bb6-cf001c776ad8": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "3a245641-46fc-413e-a77a-88352a23d7ac": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "1686ff18-7bcb-4c40-b7d9-0c96e489908e": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "65eae8b2-2575-4194-bdf5-e2b71e8f55b7": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "cf407c9c-fe97-4784-a3d2-50ddacf16be7": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d97be290-4b88-4e85-9d9f-29b8e27fedb0": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "fb00e2f0-78d7-42ba-ae8f-06f404fdd200": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "eb51f025-309d-481c-a89a-7b0ce86770ae": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "695068e4-85ed-4240-aebb-b1a01a3ea012": {
+          "answered": false,
+          "answeredBy": null
+        }
+      },
+      "current_clue_id": null,
+      "phase": "board",
+      "final_question": null,
+      "final_answer": null,
+      "created_at": "2026-02-19T23:41:44.031Z"
+    },
+    {
+      "id": "3a0beaf5-4443-4b6b-9139-85a869677dc1",
+      "game_id": "72112cb1-e46d-43ca-ac72-1d3432108a44",
+      "teams": [
+        {
+          "name": "John",
+          "color": "#EF4444",
+          "score": 0
+        },
+        {
+          "name": "Anna",
+          "color": "#3B82F6",
+          "score": 0
+        }
+      ],
+      "board_state": {
+        "bda7c1cb-c93e-4039-900b-3a357bee8a8e": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "07f54b92-7197-4cc4-9751-6adaea86adf1": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "45039f19-3a1d-478f-8be9-39abcec08716": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "26d8723e-6f73-4bde-b81e-8941603be0fd": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "251512ac-4f80-4915-bc52-e387728a69b4": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "766a755d-551a-442a-afec-06165983b75d": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d1a305eb-b352-4f46-85c1-1ca6f63a0e09": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "661b1af2-d9ca-4ccb-a604-9e21b029eaf8": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d6b9d8ef-bbf6-44a4-bd5e-55850462a935": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "5a25dbe0-3c58-4efe-9186-880a0556b674": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "779253d0-a676-48e9-bd9a-d2283676e846": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "3a4b583c-8a2b-46b3-bba3-975d5aa8e5f3": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "da9edb00-79a9-4370-9bb6-cf001c776ad8": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "3a245641-46fc-413e-a77a-88352a23d7ac": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "1686ff18-7bcb-4c40-b7d9-0c96e489908e": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "65eae8b2-2575-4194-bdf5-e2b71e8f55b7": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "cf407c9c-fe97-4784-a3d2-50ddacf16be7": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d97be290-4b88-4e85-9d9f-29b8e27fedb0": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "fb00e2f0-78d7-42ba-ae8f-06f404fdd200": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "eb51f025-309d-481c-a89a-7b0ce86770ae": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "695068e4-85ed-4240-aebb-b1a01a3ea012": {
+          "answered": false,
+          "answeredBy": null
+        }
+      },
+      "current_clue_id": null,
+      "phase": "board",
+      "final_question": null,
+      "final_answer": null,
+      "created_at": "2026-02-19T23:50:33.413Z"
+    },
+    {
+      "id": "3497d331-e855-4e74-b93c-5e2e9947a3d2",
+      "game_id": "72112cb1-e46d-43ca-ac72-1d3432108a44",
+      "teams": [
+        {
+          "name": "Janaynay",
+          "color": "#EF4444",
+          "score": 0
+        },
+        {
+          "name": "fuzzykitty",
+          "color": "#3B82F6",
+          "score": 0
+        }
+      ],
+      "board_state": {
+        "bda7c1cb-c93e-4039-900b-3a357bee8a8e": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "07f54b92-7197-4cc4-9751-6adaea86adf1": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "45039f19-3a1d-478f-8be9-39abcec08716": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "26d8723e-6f73-4bde-b81e-8941603be0fd": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "251512ac-4f80-4915-bc52-e387728a69b4": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "766a755d-551a-442a-afec-06165983b75d": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d1a305eb-b352-4f46-85c1-1ca6f63a0e09": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "661b1af2-d9ca-4ccb-a604-9e21b029eaf8": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d6b9d8ef-bbf6-44a4-bd5e-55850462a935": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "5a25dbe0-3c58-4efe-9186-880a0556b674": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "779253d0-a676-48e9-bd9a-d2283676e846": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "3a4b583c-8a2b-46b3-bba3-975d5aa8e5f3": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "da9edb00-79a9-4370-9bb6-cf001c776ad8": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "3a245641-46fc-413e-a77a-88352a23d7ac": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "1686ff18-7bcb-4c40-b7d9-0c96e489908e": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "65eae8b2-2575-4194-bdf5-e2b71e8f55b7": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "cf407c9c-fe97-4784-a3d2-50ddacf16be7": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d97be290-4b88-4e85-9d9f-29b8e27fedb0": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "fb00e2f0-78d7-42ba-ae8f-06f404fdd200": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "eb51f025-309d-481c-a89a-7b0ce86770ae": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "695068e4-85ed-4240-aebb-b1a01a3ea012": {
+          "answered": false,
+          "answeredBy": null
+        }
+      },
+      "current_clue_id": null,
+      "phase": "board",
+      "final_question": null,
+      "final_answer": null,
+      "created_at": "2026-02-19T23:57:20.455Z"
+    },
+    {
+      "id": "e18e0dbe-830d-4f5a-ae86-351c608ca497",
+      "game_id": "72112cb1-e46d-43ca-ac72-1d3432108a44",
+      "teams": [
+        {
+          "name": "Team 1",
+          "color": "#EF4444",
+          "score": 0
+        },
+        {
+          "name": "sfghjartjkartujhaZE",
+          "color": "#3B82F6",
+          "score": 0
+        }
+      ],
+      "board_state": {
+        "bda7c1cb-c93e-4039-900b-3a357bee8a8e": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "07f54b92-7197-4cc4-9751-6adaea86adf1": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "45039f19-3a1d-478f-8be9-39abcec08716": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "26d8723e-6f73-4bde-b81e-8941603be0fd": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "251512ac-4f80-4915-bc52-e387728a69b4": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "766a755d-551a-442a-afec-06165983b75d": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d1a305eb-b352-4f46-85c1-1ca6f63a0e09": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "661b1af2-d9ca-4ccb-a604-9e21b029eaf8": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d6b9d8ef-bbf6-44a4-bd5e-55850462a935": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "5a25dbe0-3c58-4efe-9186-880a0556b674": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "779253d0-a676-48e9-bd9a-d2283676e846": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "3a4b583c-8a2b-46b3-bba3-975d5aa8e5f3": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "da9edb00-79a9-4370-9bb6-cf001c776ad8": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "3a245641-46fc-413e-a77a-88352a23d7ac": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "1686ff18-7bcb-4c40-b7d9-0c96e489908e": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "65eae8b2-2575-4194-bdf5-e2b71e8f55b7": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "cf407c9c-fe97-4784-a3d2-50ddacf16be7": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d97be290-4b88-4e85-9d9f-29b8e27fedb0": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "fb00e2f0-78d7-42ba-ae8f-06f404fdd200": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "eb51f025-309d-481c-a89a-7b0ce86770ae": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "695068e4-85ed-4240-aebb-b1a01a3ea012": {
+          "answered": false,
+          "answeredBy": null
+        }
+      },
+      "current_clue_id": null,
+      "phase": "board",
+      "final_question": null,
+      "final_answer": null,
+      "created_at": "2026-02-20T00:05:56.251Z"
+    },
+    {
+      "id": "90c01844-0ddd-4344-ba1f-cec24f4a1e14",
+      "game_id": "72112cb1-e46d-43ca-ac72-1d3432108a44",
+      "teams": [
+        {
+          "name": "Team 1",
+          "color": "#EF4444",
+          "score": 0
+        },
+        {
+          "name": "Team 2",
+          "color": "#3B82F6",
+          "score": 0
+        }
+      ],
+      "board_state": {
+        "bda7c1cb-c93e-4039-900b-3a357bee8a8e": {
+          "answered": true,
+          "answeredBy": null,
+          "correct": false
+        },
+        "07f54b92-7197-4cc4-9751-6adaea86adf1": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "45039f19-3a1d-478f-8be9-39abcec08716": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "26d8723e-6f73-4bde-b81e-8941603be0fd": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "251512ac-4f80-4915-bc52-e387728a69b4": {
+          "answered": true,
+          "answeredBy": null,
+          "correct": false
+        },
+        "766a755d-551a-442a-afec-06165983b75d": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d1a305eb-b352-4f46-85c1-1ca6f63a0e09": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "661b1af2-d9ca-4ccb-a604-9e21b029eaf8": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d6b9d8ef-bbf6-44a4-bd5e-55850462a935": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "5a25dbe0-3c58-4efe-9186-880a0556b674": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "779253d0-a676-48e9-bd9a-d2283676e846": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "3a4b583c-8a2b-46b3-bba3-975d5aa8e5f3": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "da9edb00-79a9-4370-9bb6-cf001c776ad8": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "3a245641-46fc-413e-a77a-88352a23d7ac": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "1686ff18-7bcb-4c40-b7d9-0c96e489908e": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "65eae8b2-2575-4194-bdf5-e2b71e8f55b7": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "cf407c9c-fe97-4784-a3d2-50ddacf16be7": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "d97be290-4b88-4e85-9d9f-29b8e27fedb0": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "fb00e2f0-78d7-42ba-ae8f-06f404fdd200": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "eb51f025-309d-481c-a89a-7b0ce86770ae": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "695068e4-85ed-4240-aebb-b1a01a3ea012": {
+          "answered": false,
+          "answeredBy": null
+        }
+      },
+      "current_clue_id": null,
+      "phase": "board",
+      "final_question": null,
+      "final_answer": null,
+      "created_at": "2026-02-20T00:06:36.445Z"
+    },
+    {
+      "id": "e992732f-eb0d-4478-b16e-a46a04792cd1",
+      "game_id": "69693343-9a16-4128-9579-7b6f425a581c",
+      "teams": [
+        {
+          "name": "John",
+          "color": "#EF4444",
+          "score": 0
+        },
+        {
+          "name": "Anna",
+          "color": "#3B82F6",
+          "score": 0
+        }
+      ],
+      "board_state": {
+        "3b1e9da4-ca04-4d68-8cf0-adb5c1e306ac": {
+          "answered": true,
+          "answeredBy": null,
+          "correct": false
+        },
+        "f2bb7554-59f8-4766-8f33-76fb1da4d636": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "4c19ba59-32c4-416d-884c-c5be8c84c415": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "02901f79-a40a-47df-a0fc-54e748a84edf": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "29e4f5a3-1bbc-44ad-b973-5528e7de4519": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "69ca1e19-2b17-409d-a0da-9c3cc456e7ad": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "af6d521a-becc-4ae1-85fb-f8cbe32018a0": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "5d3ab89d-cece-4a85-a0f8-0f972fff1851": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "ea2a375c-03e3-434f-9266-039e68ebb3f3": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "29eb9a13-88a0-4e53-9673-6ac41ee766f3": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "09f4983b-884c-4e2b-907b-066e3b7d73af": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "05d79f3a-bd61-4f02-89a2-ff7ecb434174": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "37af5b0b-c06f-4c3f-93f7-112721ba7e57": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "648337d8-11ad-49be-8510-a5cbea830167": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "e9f2e8f3-8561-405a-8378-d51f228ded09": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "350ef703-57d8-4807-b7c9-a1814cf42902": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "1a3d3810-1f49-4711-bf56-782e1c87e4a9": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "b6b840f9-eb8c-42ac-9c26-17755af60f1e": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "36ba6a16-bd85-4d16-b0f0-8c4dce87e5eb": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "06d72410-7748-4332-894c-421a3a37dd73": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "152eed0a-950b-4a7d-babc-288d868c432b": {
+          "answered": false,
+          "answeredBy": null
+        }
+      },
+      "current_clue_id": null,
+      "phase": "board",
+      "final_question": null,
+      "final_answer": null,
+      "created_at": "2026-02-20T00:16:01.341Z"
+    },
+    {
+      "id": "6808b132-d1a3-43f3-8b61-26eac08d0c74",
+      "game_id": "69693343-9a16-4128-9579-7b6f425a581c",
+      "teams": [
+        {
+          "name": "Team 1",
+          "color": "#EF4444",
+          "score": 0
+        },
+        {
+          "name": "Team 2",
+          "color": "#3B82F6",
+          "score": 0
+        }
+      ],
+      "board_state": {
+        "3b1e9da4-ca04-4d68-8cf0-adb5c1e306ac": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "f2bb7554-59f8-4766-8f33-76fb1da4d636": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "4c19ba59-32c4-416d-884c-c5be8c84c415": {
+          "answered": true,
+          "answeredBy": "Team 2",
+          "correct": false
+        },
+        "02901f79-a40a-47df-a0fc-54e748a84edf": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "29e4f5a3-1bbc-44ad-b973-5528e7de4519": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "69ca1e19-2b17-409d-a0da-9c3cc456e7ad": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "af6d521a-becc-4ae1-85fb-f8cbe32018a0": {
+          "answered": true,
+          "answeredBy": null,
+          "correct": false
+        },
+        "5d3ab89d-cece-4a85-a0f8-0f972fff1851": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "ea2a375c-03e3-434f-9266-039e68ebb3f3": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "29eb9a13-88a0-4e53-9673-6ac41ee766f3": {
+          "answered": true,
+          "answeredBy": "Team 2",
+          "correct": false
+        },
+        "09f4983b-884c-4e2b-907b-066e3b7d73af": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "05d79f3a-bd61-4f02-89a2-ff7ecb434174": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "37af5b0b-c06f-4c3f-93f7-112721ba7e57": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "648337d8-11ad-49be-8510-a5cbea830167": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "e9f2e8f3-8561-405a-8378-d51f228ded09": {
+          "answered": true,
+          "answeredBy": "Team 2",
+          "correct": false
+        },
+        "350ef703-57d8-4807-b7c9-a1814cf42902": {
+          "answered": true,
+          "answeredBy": "Team 2",
+          "correct": false
+        },
+        "1a3d3810-1f49-4711-bf56-782e1c87e4a9": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "b6b840f9-eb8c-42ac-9c26-17755af60f1e": {
+          "answered": true,
+          "answeredBy": "Team 2",
+          "correct": false
+        },
+        "36ba6a16-bd85-4d16-b0f0-8c4dce87e5eb": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "06d72410-7748-4332-894c-421a3a37dd73": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "152eed0a-950b-4a7d-babc-288d868c432b": {
+          "answered": false,
+          "answeredBy": null
+        }
+      },
+      "current_clue_id": null,
+      "phase": "board",
+      "final_question": null,
+      "final_answer": null,
+      "created_at": "2026-02-20T00:20:12.045Z"
+    },
+    {
+      "id": "a5f5198d-26d8-43d1-ae39-68ba40b21bbc",
+      "game_id": "69693343-9a16-4128-9579-7b6f425a581c",
+      "teams": [
+        {
+          "name": "Team 1",
+          "color": "#EF4444",
+          "score": 0
+        },
+        {
+          "name": "Team 2",
+          "color": "#3B82F6",
+          "score": 0
+        }
+      ],
+      "board_state": {
+        "3b1e9da4-ca04-4d68-8cf0-adb5c1e306ac": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "f2bb7554-59f8-4766-8f33-76fb1da4d636": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "4c19ba59-32c4-416d-884c-c5be8c84c415": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "02901f79-a40a-47df-a0fc-54e748a84edf": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "29e4f5a3-1bbc-44ad-b973-5528e7de4519": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "69ca1e19-2b17-409d-a0da-9c3cc456e7ad": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "af6d521a-becc-4ae1-85fb-f8cbe32018a0": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "5d3ab89d-cece-4a85-a0f8-0f972fff1851": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "ea2a375c-03e3-434f-9266-039e68ebb3f3": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "29eb9a13-88a0-4e53-9673-6ac41ee766f3": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "09f4983b-884c-4e2b-907b-066e3b7d73af": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "05d79f3a-bd61-4f02-89a2-ff7ecb434174": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "37af5b0b-c06f-4c3f-93f7-112721ba7e57": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "648337d8-11ad-49be-8510-a5cbea830167": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "e9f2e8f3-8561-405a-8378-d51f228ded09": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "350ef703-57d8-4807-b7c9-a1814cf42902": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "1a3d3810-1f49-4711-bf56-782e1c87e4a9": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "b6b840f9-eb8c-42ac-9c26-17755af60f1e": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "36ba6a16-bd85-4d16-b0f0-8c4dce87e5eb": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "06d72410-7748-4332-894c-421a3a37dd73": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "152eed0a-950b-4a7d-babc-288d868c432b": {
+          "answered": false,
+          "answeredBy": null
+        }
+      },
+      "current_clue_id": null,
+      "phase": "board",
+      "final_question": null,
+      "final_answer": null,
+      "created_at": "2026-02-20T00:25:52.663Z"
+    },
+    {
+      "id": "200f05f1-04fa-4f66-a8d4-037dcad36626",
+      "game_id": "69693343-9a16-4128-9579-7b6f425a581c",
+      "teams": [
+        {
+          "name": "Team 1",
+          "color": "#EF4444",
+          "score": 0
+        },
+        {
+          "name": "Team 2",
+          "color": "#3B82F6",
+          "score": 0
+        }
+      ],
+      "board_state": {
+        "3b1e9da4-ca04-4d68-8cf0-adb5c1e306ac": {
+          "answered": true,
+          "answeredBy": "Team 2",
+          "correct": false
+        },
+        "f2bb7554-59f8-4766-8f33-76fb1da4d636": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "4c19ba59-32c4-416d-884c-c5be8c84c415": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "02901f79-a40a-47df-a0fc-54e748a84edf": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "29e4f5a3-1bbc-44ad-b973-5528e7de4519": {
+          "answered": true,
+          "answeredBy": "Team 2",
+          "correct": false
+        },
+        "69ca1e19-2b17-409d-a0da-9c3cc456e7ad": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "af6d521a-becc-4ae1-85fb-f8cbe32018a0": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "5d3ab89d-cece-4a85-a0f8-0f972fff1851": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "ea2a375c-03e3-434f-9266-039e68ebb3f3": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "29eb9a13-88a0-4e53-9673-6ac41ee766f3": {
+          "answered": true,
+          "answeredBy": null,
+          "correct": false
+        },
+        "09f4983b-884c-4e2b-907b-066e3b7d73af": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "05d79f3a-bd61-4f02-89a2-ff7ecb434174": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "37af5b0b-c06f-4c3f-93f7-112721ba7e57": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "648337d8-11ad-49be-8510-a5cbea830167": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "e9f2e8f3-8561-405a-8378-d51f228ded09": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "350ef703-57d8-4807-b7c9-a1814cf42902": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "1a3d3810-1f49-4711-bf56-782e1c87e4a9": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "b6b840f9-eb8c-42ac-9c26-17755af60f1e": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "36ba6a16-bd85-4d16-b0f0-8c4dce87e5eb": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "06d72410-7748-4332-894c-421a3a37dd73": {
+          "answered": false,
+          "answeredBy": null
+        },
+        "152eed0a-950b-4a7d-babc-288d868c432b": {
+          "answered": false,
+          "answeredBy": null
+        }
+      },
+      "current_clue_id": null,
+      "phase": "board",
+      "final_question": null,
+      "final_answer": null,
+      "created_at": "2026-02-20T00:28:09.680Z"
+    }
+  ]
+}

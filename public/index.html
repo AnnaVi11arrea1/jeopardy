@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeopardy! — Lobby</title>
+  <meta name="description" content="Multiplayer Jeopardy game with AI-generated questions from your Google Sheets">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <div class="page-wrap">
+    <div class="header">
+      <div class="jeopardy-title">JEOPARDY!</div>
+      <div class="subtitle">AI-Powered · Local Network Multiplayer · Powered by Ollama</div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('play')">🎮 Play</button>
+      <button class="tab-btn" onclick="switchTab('import')">📤 Import</button>
+    </div>
+
+    <!-- PLAY TAB -->
+    <div class="tab-pane active" id="tab-play">
+      <div class="card">
+        <h2>Saved Games</h2>
+        <p style="color:var(--gray-300); font-size:0.9rem; margin: 0.5rem 0 1.25rem">Select a game to play, or import a new one from the Import tab.</p>
+        <div class="game-list" id="gameList">
+          <div style="color:var(--gray-300); font-size:0.9rem;">Loading games...</div>
+        </div>
+      </div>
+
+      <!-- Team Setup (shown after selecting a game) -->
+      <div class="card" id="teamSetup" style="display:none; margin-top:1.5rem;">
+        <h2>Team Setup</h2>
+        <p style="color:var(--gray-300); font-size:0.9rem; margin-bottom:1.25rem;">Add 2–4 teams. Each team can share a device or use separate devices.</p>
+
+        <div id="teamRows"></div>
+
+        <div style="display:flex; gap:0.75rem; margin-top:0.5rem; flex-wrap:wrap;">
+          <button class="btn btn-ghost" onclick="addTeam()" id="addTeamBtn">+ Add Team</button>
+          <button class="btn btn-gold btn-lg" onclick="startGame()" id="startBtn">
+            🎯 Start Game
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMPORT TAB -->
+    <div class="tab-pane" id="tab-import">
+      <div class="card">
+        <h2>Import from Google Sheets</h2>
+        <p style="color:var(--gray-300); font-size:0.9rem; margin-bottom:1.25rem;">
+          Paste a Google Sheets URL (must be shared as <strong style="color:var(--gold);">"Anyone with link can view"</strong>).
+          <br>Column A = Question &nbsp;|&nbsp; Column B = Answer
+        </p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Game Name</label>
+            <input type="text" id="gameName" placeholder="e.g. Biology Midterm">
+          </div>
+          <div class="form-group">
+            <label>Ollama Model</label>
+            <select id="modelSelect">
+              <option value="">Loading models...</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Google Sheets URL</label>
+          <input type="url" id="sheetUrl" placeholder="https://docs.google.com/spreadsheets/d/...">
+        </div>
+
+        <button class="btn btn-gold btn-lg" onclick="startImport()" id="importBtn">
+          🤖 Import & Generate Board
+        </button>
+
+        <!-- Progress -->
+        <div id="importProgress" style="display:none; margin-top:1.5rem;">
+          <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+            <div class="spinner" id="importSpinner"></div>
+            <span class="status-msg" id="importStatus">Starting...</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progressBar" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TEAM_COLORS = ['#EF4444','#3B82F6','#22C55E','#A855F7'];
+    let teams = [];
+    let selectedGameId = null;
+
+    // ── Tabs ──
+    function switchTab(name) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // ── Toast ──
+    function toast(msg, type = '') {
+      const c = document.getElementById('toastContainer');
+      const t = document.createElement('div');
+      t.className = 'toast ' + type;
+      t.textContent = msg;
+      c.appendChild(t);
+      setTimeout(() => t.remove(), 3200);
+    }
+
+    // ── Load Ollama Models ──
+    async function loadModels() {
+      const sel = document.getElementById('modelSelect');
+      try {
+        const r = await fetch('/api/games/ollama/models');
+        const models = await r.json();
+        if (models.length === 0) {
+          sel.innerHTML = '<option value="">No Ollama models found</option>';
+        } else {
+          sel.innerHTML = models.map(m => `<option value="${m}">${m}</option>`).join('');
+          // Prefer llama3.2:latest if available
+          const preferred = ['llama3.2:latest', 'llama3.2', 'llama3:latest', 'llama3'];
+          for (const p of preferred) {
+            if (models.includes(p)) { sel.value = p; break; }
+          }
+        }
+      } catch {
+        sel.innerHTML = '<option value="">Ollama not reachable</option>';
+      }
+    }
+
+    // ── Load Games ──
+    async function loadGames() {
+      const list = document.getElementById('gameList');
+      const games = await fetch('/api/games').then(r => r.json());
+      if (games.length === 0) {
+        list.innerHTML = '<div style="color:var(--gray-300); font-size:0.9rem;">No games yet. Import one from the Import tab!</div>';
+        return;
+      }
+      list.innerHTML = games.map(g => `
+        <div class="game-card">
+          <h3>${escHtml(g.name)}</h3>
+          <div class="game-meta">${g.description || ''}<br>${new Date(g.created_at).toLocaleDateString()}</div>
+          <div class="game-card-actions">
+            <button class="btn btn-gold btn-sm" onclick="selectGame('${g.id}', '${escHtml(g.name)}')">🎯 Select</button>
+            <button class="btn btn-ghost btn-sm" onclick="location.href='/manage.html?game=${g.id}'">✏️ Manage</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteGame('${g.id}', this)">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function deleteGame(id, btn) {
+      if (!confirm('Delete this game?')) return;
+      await fetch(`/api/games/${id}`, { method: 'DELETE' });
+      toast('Game deleted', 'error');
+      loadGames();
+      if (selectedGameId === id) {
+        selectedGameId = null;
+        document.getElementById('teamSetup').style.display = 'none';
+      }
+    }
+
+    function selectGame(id, name) {
+      selectedGameId = id;
+      document.getElementById('teamSetup').style.display = 'block';
+      document.getElementById('teamSetup').scrollIntoView({ behavior: 'smooth' });
+      if (teams.length === 0) { addTeam(); addTeam(); }
+      toast(`Selected: ${name}`);
+    }
+
+    // ── Team Management ──
+    function addTeam() {
+      if (teams.length >= 4) return;
+      teams.push({ name: `Team ${teams.length + 1}`, color: TEAM_COLORS[teams.length], score: 0 });
+      renderTeams();
+      if (teams.length >= 4) document.getElementById('addTeamBtn').style.display = 'none';
+    }
+
+    function removeTeam(i) {
+      if (teams.length <= 2) { toast('Need at least 2 teams', 'error'); return; }
+      teams.splice(i, 1);
+      renderTeams();
+      if (teams.length < 4) document.getElementById('addTeamBtn').style.display = '';
+    }
+
+    function renderTeams() {
+      document.getElementById('teamRows').innerHTML = teams.map((t, i) => `
+        <div class="team-row">
+          <input type="text" value="${escHtml(t.name)}" placeholder="Team name"
+            oninput="teams[${i}].name = this.value" style="width:100%;">
+          <input type="color" value="${t.color}" title="Pick color"
+            onchange="teams[${i}].color = this.value"
+            style="width:40px; height:40px; border:none; background:none; cursor:pointer; padding:0;">
+          <button class="btn btn-ghost btn-sm" onclick="removeTeam(${i})">✕</button>
+        </div>
+      `).join('');
+    }
+
+    // ── Start Game ──
+    async function startGame() {
+      if (!selectedGameId) { toast('Select a game first', 'error'); return; }
+      const cleanTeams = teams.map(t => ({ ...t, name: t.name.trim() || 'Team', score: 0 }));
+      const res = await fetch(`/api/games/${selectedGameId}/sessions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ teams: cleanTeams })
+      }).then(r => r.json());
+
+      if (res.sessionId) {
+        location.href = `/game.html?session=${res.sessionId}&host=1`;
+      } else {
+        toast('Error starting game: ' + (res.error || 'Unknown'), 'error');
+      }
+    }
+
+    // ── Import ──
+    async function startImport() {
+      const gameName = document.getElementById('gameName').value.trim();
+      const sheetUrl = document.getElementById('sheetUrl').value.trim();
+      const model = document.getElementById('modelSelect').value;
+
+      if (!gameName) { toast('Enter a game name', 'error'); return; }
+      if (!sheetUrl) { toast('Enter a Google Sheets URL', 'error'); return; }
+      if (!model) { toast('No Ollama model selected. Is Ollama running?', 'error'); return; }
+
+      document.getElementById('importBtn').disabled = true;
+      document.getElementById('importProgress').style.display = 'block';
+
+      const res = await fetch('/api/games/import', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sheetUrl, gameName, model })
+      });
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      let totalQuestions = 0;
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+
+        const lines = buffer.split('\n');
+        buffer = lines.pop();
+
+        for (const line of lines) {
+          if (line.startsWith('data:')) {
+            const d = JSON.parse(line.slice(5).trim());
+            
+            if (line.startsWith('event: progress') || d.message) {
+              document.getElementById('importStatus').textContent = d.message;
+              if (d.total) totalQuestions = d.total;
+              if (d.done && totalQuestions) {
+                document.getElementById('progressBar').style.width =
+                  Math.round((d.done / totalQuestions) * 100) + '%';
+              }
+            }
+          }
+          if (line.startsWith('event: done')) {
+            // next data line has the result
+          }
+          if (line.startsWith('event: error')) {
+            // handled below
+          }
+        }
+
+        // Also parse SSE properly
+        const events = (buffer + '\n' + lines.join('\n')).split('\n\n');
+        for (const evt of events) {
+          const eventLine = evt.match(/^event:\s*(.+)/m)?.[1];
+          const dataLine = evt.match(/^data:\s*(.+)/m)?.[1];
+          if (!dataLine) continue;
+          try {
+            const d = JSON.parse(dataLine);
+            if (eventLine === 'done') {
+              document.getElementById('importStatus').textContent = '✅ Done! Game saved.';
+              document.getElementById('progressBar').style.width = '100%';
+              document.getElementById('importSpinner').style.display = 'none';
+              document.getElementById('importBtn').disabled = false;
+              toast(`"${d.gameName}" imported with ${d.categories?.length} categories!`, 'success');
+              loadGames();
+              setTimeout(() => {
+                document.getElementById('importProgress').style.display = 'none';
+                document.getElementById('gameName').value = '';
+                document.getElementById('sheetUrl').value = '';
+                switchTab('play');
+              }, 2000);
+            }
+            if (eventLine === 'error') {
+              document.getElementById('importStatus').textContent = '❌ ' + d.message;
+              document.getElementById('importSpinner').style.display = 'none';
+              document.getElementById('importBtn').disabled = false;
+              toast('Import failed: ' + d.message, 'error');
+            }
+            if (eventLine === 'progress') {
+              document.getElementById('importStatus').textContent = d.message || '';
+              if (d.total && d.done !== undefined) {
+                document.getElementById('progressBar').style.width =
+                  Math.round((d.done / d.total) * 100) + '%';
+              }
+            }
+          } catch (_) {}
+        }
+        buffer = '';
+      }
+    }
+
+    function escHtml(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    // ── Init ──
+    loadModels();
+    loadGames();
+  </script>
+</body>
+</html>

@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeopardy! — Game Board</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ── Main Game View ── -->
+    <div id="gameView" style="display:none;">
+        <div class="page-wrap">
+            <!-- Header -->
+            <div
+                style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
+                <div class="jeopardy-title" style="font-size:1.8rem;">JEOPARDY!</div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;" id="hostControls">
+                    <button id="finalJeopardyBtn" class="btn btn-gold btn-sm" onclick="beginFinalJeopardy()"
+                        style="display:none;">🏆 Final Jeopardy</button>
+                    <a href="/" class="btn btn-ghost btn-sm">← Lobby</a>
+                </div>
+            </div>
+
+            <!-- Host Llama mascot + speech bubble -->
+            <div style="display:flex; align-items:center; justify-content:center; gap:1rem; margin-bottom:0.75rem;">
+                <img src="/hostllama.png" alt="Host Llama" id="llamaImg" style="height:120px; object-fit:contain; flex-shrink:0;
+                           filter: drop-shadow(0 0 16px rgba(255,45,120,0.7)) drop-shadow(0 0 32px rgba(0,245,255,0.4));
+                           animation: llamaFloat 3s ease-in-out infinite;">
+                <div id="llamaBubble" style="
+                    display:none;
+                    background: rgba(10,0,30,0.95);
+                    border: 1px solid var(--pink);
+                    border-radius: 14px 14px 14px 2px;
+                    padding: 0.65rem 1rem;
+                    font-size: 0.9rem;
+                    color: var(--white);
+                    max-width: 220px;
+                    box-shadow: 0 0 16px var(--pink-glow);
+                "></div>
+            </div>
+            <style>
+                @keyframes llamaFloat {
+
+                    0%,
+                    100% {
+                        transform: translateY(0px);
+                    }
+
+                    50% {
+                        transform: translateY(-8px);
+                    }
+                }
+
+                @keyframes bubblePop {
+                    from {
+                        transform: scale(0.6);
+                        opacity: 0;
+                    }
+
+                    to {
+                        transform: scale(1);
+                        opacity: 1;
+                    }
+                }
+            </style>
+
+            <!-- LAN URL (host only) -->
+            <div class="lan-banner" id="lanBanner" style="display:none;">
+                <span>🔗 Share with players:</span>
+                <span class="url" id="lanUrl"></span>
+                <button class="btn btn-ghost btn-sm" onclick="copyLanUrl()">Copy</button>
+            </div>
+
+            <!-- Scores -->
+            <div class="scores-bar" id="scoresBar"></div>
+
+            <!-- Board -->
+            <div class="board-wrap">
+                <div class="board cols-5" id="board"></div>
+            </div>
+        </div>
+
+        <!-- Buzz Button (non-host) -->
+        <button class="buzz-btn" id="buzzBtn" onclick="buzz()" title="Buzz In!">
+            ⚡<span style="font-size:0.65rem;">BUZZ</span>
+        </button>
+    </div>
+
+    <!-- ── Clue Modal ── -->
+    <div class="modal-overlay" id="clueModal" style="display:none;">
+        <div class="modal">
+            <div class="clue-value" id="modalValue"></div>
+            <div style="font-size:0.8rem; color:var(--gray-300); margin-bottom:0.75rem;" id="modalCategory"></div>
+            <div class="clue-text" id="modalClue"></div>
+            <div class="answer-reveal" id="modalAnswer"></div>
+            <div class="modal-actions" id="modalActions"></div>
+        </div>
+    </div>
+
+    <!-- ── Daily Double Modal ── -->
+    <div class="modal-overlay daily-double-modal" id="ddModal" style="display:none;">
+        <div class="modal" style="background:linear-gradient(160deg,#4a0e82,#7c3aed); border-color:#FFD700;">
+            <div style="font-size:3rem; margin-bottom:1rem;">🌟</div>
+            <div class="jeopardy-title" style="font-size:2.5rem; margin-bottom:1rem;">DAILY DOUBLE!</div>
+            <div id="ddTeamSelector" style="margin-bottom:1.5rem;"></div>
+            <div class="form-group" style="max-width:260px; margin:0 auto 1.5rem;">
+                <label>Wager Amount ($)</label>
+                <input type="number" id="ddWager" placeholder="e.g. 500" min="1"
+                    style="text-align:center; font-size:1.2rem;">
+            </div>
+            <button class="btn btn-gold btn-lg" onclick="confirmDailyDouble()">Reveal Clue</button>
+        </div>
+    </div>
+
+    <!-- ── Final Jeopardy ── -->
+    <div class="modal-overlay" id="finalModal" style="display:none;">
+        <div class="modal" style="max-width:800px; background:linear-gradient(160deg,#01005A,#060CE9);">
+            <div id="finalContent"></div>
+        </div>
+    </div>
+
+    <!-- ── Winner Screen ── -->
+    <div class="modal-overlay" id="winnerModal" style="display:none;">
+        <div class="modal" style="max-width:600px;">
+            <div class="winner-screen">
+                <div class="winner-trophy">🏆</div>
+                <div style="color:var(--gray-300); margin-bottom:0.5rem;">Winner!</div>
+                <div class="winner-name" id="winnerName"></div>
+                <div id="finalScores" style="margin:2rem 0;"></div>
+                <a href="/" class="btn btn-gold btn-lg">🎮 Play Again</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const params = new URLSearchParams(location.search);
+        const SESSION_ID = params.get('session');
+        const IS_HOST = params.get('host') === '1';
+
+        if (!SESSION_ID) location.href = '/';
+
+        const socket = io();
+        let gameData = null;
+        let sessionData = null;
+        let activeQuestionId = null;
+        let ddTeamIndex = null;
+        let ddWagerValue = null;
+        let finalPhase = 'wager'; // 'wager' | 'answer' | 'reveal'
+
+        // ── Toast ──
+        function toast(msg, type = '') {
+            const c = document.getElementById('toastContainer');
+            const t = document.createElement('div');
+            t.className = 'toast ' + type;
+            t.textContent = msg;
+            c.appendChild(t);
+            setTimeout(() => t.remove(), 3200);
+        }
+
+        // ── HTML escape utility ──
+        function escHtml(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        // ── Team Selection UI ──
+        function showTeamSelection(teams) {
+            const modal = document.createElement('div');
+            modal.id = 'teamSelectionModal';
+            modal.style.cssText = `
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.9);
+                z-index: 200;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 1.5rem;
+            `;
+            
+            const content = document.createElement('div');
+            content.style.cssText = `
+                background: linear-gradient(160deg, #08001A, #120030);
+                border: 1px solid var(--pink);
+                border-radius: 12px;
+                padding: 2.5rem;
+                max-width: 500px;
+                width: 100%;
+                text-align: center;
+                box-shadow: 0 0 40px var(--pink-glow);
+            `;
+            
+            content.innerHTML = `
+                <h2 style="color: var(--cyan); margin-bottom: 1.5rem; font-size: 1.5rem;">Select Your Team</h2>
+                <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem;">
+                    ${teams.map((t, i) => `
+                        <button onclick="joinWithTeam('${escHtml(t.name)}')" 
+                            style="
+                                padding: 0.75rem;
+                                border: 2px solid ${t.color};
+                                background: rgba(0, 0, 0, 0.3);
+                                color: var(--white);
+                                border-radius: 6px;
+                                cursor: pointer;
+                                font-size: 1rem;
+                                font-weight: 600;
+                                transition: all 0.2s;
+                            "
+                            onmouseover="this.style.background='${t.color}22'; this.style.boxShadow='0 0 12px ${t.color}';"
+                            onmouseout="this.style.background='rgba(0, 0, 0, 0.3)'; this.style.boxShadow='none';">
+                            ${escHtml(t.name)}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+            
+            modal.appendChild(content);
+            document.body.appendChild(modal);
+        }
+
+        // ── Join session ──
+        let teamName = localStorage.getItem('jeopardyTeamName') || '';
+        
+        function joinWithTeam(selectedTeamName) {
+            teamName = selectedTeamName;
+            localStorage.setItem('jeopardyTeamName', teamName);
+            // Close team selection modal if it exists
+            const teamModal = document.getElementById('teamSelectionModal');
+            if (teamModal) teamModal.remove();
+            socket.emit('session:join', { sessionId: SESSION_ID, teamName, isHost: IS_HOST });
+        }
+        
+        // ── Receive full state ──
+        let hasJoined = false;
+        socket.on('session:state', ({ session, game, isHost }) => {
+            sessionData = session;
+            gameData = game;
+            
+            // For players without a team yet, show team selection
+            if (!hasJoined) {
+                hasJoined = true;
+                // Show team selection modal with the actual teams from the session
+                showTeamSelection(session.teams);
+                return;
+            }
+            
+            renderGame(session, game, isHost);
+            document.getElementById('gameView').style.display = 'block';
+
+            if (isHost) {
+                loadLanUrl();
+            }
+            document.getElementById('buzzBtn').style.display = isHost ? 'none' : 'flex';
+        });
+
+        // Start the initial join with placeholder team name
+        // The modal will appear after server responds with session:state
+        joinWithTeam('');
+
+        async function loadLanUrl() {
+            const info = await fetch('/api/network-info').then(r => r.json());
+            const allIps = info.ips && info.ips.length > 0 ? info.ips : [{ address: info.ip, name: 'LAN' }];
+            const banner = document.getElementById('lanBanner');
+            const urlEl = document.getElementById('lanUrl');
+
+            // Build one entry per real IP
+            urlEl.innerHTML = allIps.map(({ address, name }) => {
+                const url = `http://${address}:${info.port}/game.html?session=${SESSION_ID}`;
+                return `<span style="display:inline-flex;align-items:center;gap:0.4rem;margin:0.2rem 0.5rem 0.2rem 0;">
+                    <strong style="font-size:0.75rem;opacity:0.7;">${name}:</strong>
+                    <span class="url-text">${url}</span>
+                    <button class="btn btn-ghost btn-sm" onclick="copyText('${url}')">Copy</button>
+                </span>`;
+            }).join('');
+            banner.style.display = 'flex';
+            banner.style.flexWrap = 'wrap';
+            banner.style.alignItems = 'center';
+        }
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text);
+            toast('URL copied! Send it to other players.', 'success');
+        }
+
+        // ── Render Board ──
+        function renderGame(session, game, isHost) {
+            renderScores(session.teams);
+            renderBoard(game, session.board_state, isHost);
+
+            // Show Final Jeopardy button when all clues answered
+            const allAnswered = Object.values(session.board_state).every(s => s.answered);
+            if (isHost && allAnswered) {
+                document.getElementById('finalJeopardyBtn').style.display = '';
+            }
+        }
+
+        function renderScores(teams) {
+            document.getElementById('scoresBar').innerHTML = teams.map((t, i) =>
+                `<div class="score-chip" id="chip-${i}" style="background:${t.color}22; border-color:${t.color};">
+          <div style="font-size:0.75rem; opacity:0.8;">${escHtml(t.name)}</div>
+          <div>$${(t.score || 0).toLocaleString()}</div>
+        </div>`
+            ).join('');
+        }
+
+        function renderBoard(game, boardState, isHost) {
+            const board = document.getElementById('board');
+            const cats = game.categories;
+
+            let html = cats.map(c =>
+                `<div class="cat-header">${escHtml(c.name)}</div>`
+            ).join('');
+
+            const VALUES = [200, 400, 600, 800, 1000];
+            for (const val of VALUES) {
+                for (const cat of cats) {
+                    const q = cat.questions.find(q => q.value === val);
+                    if (!q) {
+                        html += `<div class="clue-cell-wrap answered"><div class="clue-cell-inner"><div class="clue-cell-front"></div></div></div>`;
+                        continue;
+                    }
+                    const state = boardState[q.id] || {};
+                    const answered = state.answered;
+                    const dd = q.is_daily_double === 1;
+                    const flipClass = answered ? 'answered' : '';
+                    const ddClass = dd && !answered && isHost ? 'daily-double-hint' : '';
+                    const clickable = !answered && isHost ? 'style="cursor: pointer;"' : '';
+                    const dataAttrs = !answered && isHost
+                        ? `data-question-id="${escHtml(q.id)}" data-category="${escHtml(cat.name)}" data-value="${val}" data-is-dd="${dd}" data-clue="${escHtml(q.clue)}"`
+                        : '';
+
+                    html += `
+                    <div class="clue-cell-wrap ${flipClass} ${ddClass}" id="cell-${q.id}">
+                        <div class="clue-cell-inner">
+                            <div class="clue-cell-front" ${clickable} ${dataAttrs}>$${val.toLocaleString()}</div>
+                            <div class="clue-cell-back">${answered ? escHtml(state.answeredBy || '') : ''}</div>
+                        </div>
+                    </div>`;
+                }
+            }
+            board.innerHTML = html;
+            
+            // Add event delegation for card clicks
+            board.addEventListener('click', (e) => {
+                const front = e.target.closest('.clue-cell-front');
+                if (!front || !front.dataset.questionId) return;
+                
+                selectClue(
+                    front.dataset.questionId,
+                    front.dataset.category,
+                    parseInt(front.dataset.value),
+                    front.dataset.isDd === 'true',
+                    front.dataset.clue
+                );
+            });
+        }
+
+        // ── Select a clue (host only) ──
+        let llamaBubbleTimer = null;
+        function showLlamaBubble(text) {
+            const bubble = document.getElementById('llamaBubble');
+            if (!bubble) return;
+            bubble.textContent = text;
+            bubble.style.display = 'block';
+            bubble.style.animation = 'none';
+            void bubble.offsetWidth; // force reflow to restart animation
+            bubble.style.animation = 'bubblePop 0.25s cubic-bezier(0.34,1.56,0.64,1)';
+            clearTimeout(llamaBubbleTimer);
+            llamaBubbleTimer = setTimeout(() => { bubble.style.display = 'none'; }, 3000);
+        }
+
+        function selectClue(questionId, catName, value, isDailyDouble, clueText) {
+            // Show speech bubble
+            showLlamaBubble(`You selected ${catName} for $${value.toLocaleString()}`);
+
+            // Flip the card
+            const wrap = document.getElementById('cell-' + questionId);
+            if (wrap) {
+                const back = wrap.querySelector('.clue-cell-back');
+                if (back) back.textContent = clueText || '';
+                wrap.classList.add('flipped');
+            }
+            if (isDailyDouble) {
+                showDailyDouble(questionId, catName, value);
+            } else {
+                setTimeout(() => socket.emit('clue:select', { sessionId: SESSION_ID, questionId }), 400);
+            }
+        }
+
+        // ── Daily Double (host) ──
+        function showDailyDouble(questionId, catName, value) {
+            activeQuestionId = questionId;
+            // Let host pick which team is wagering
+            const teams = sessionData.teams;
+            document.getElementById('ddTeamSelector').innerHTML = `
+        <p style="color:var(--gray-300); margin-bottom:0.75rem;">Which team is answering?</p>
+        <div style="display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap;">
+          ${teams.map((t, i) => `
+            <button class="btn btn-ghost" id="ddTeamBtn-${i}" onclick="selectDDTeam(${i})" style="border-color:${t.color};">
+              ${escHtml(t.name)} ($${(t.score || 0).toLocaleString()})
+            </button>`).join('')}
+        </div>`;
+            document.getElementById('ddWager').value = '';
+            document.getElementById('ddModal').style.display = 'flex';
+        }
+
+        function selectDDTeam(i) {
+            ddTeamIndex = i;
+            document.querySelectorAll('[id^="ddTeamBtn-"]').forEach(b => b.classList.remove('btn-gold'));
+            document.getElementById(`ddTeamBtn-${i}`).classList.add('btn-gold');
+        }
+
+        function confirmDailyDouble() {
+            const wager = parseInt(document.getElementById('ddWager').value);
+            if (!wager || wager < 1) { toast('Enter a valid wager', 'error'); return; }
+            if (ddTeamIndex === null) { toast('Select a team', 'error'); return; }
+            ddWagerValue = wager;
+            document.getElementById('ddModal').style.display = 'none';
+            socket.emit('clue:select', { sessionId: SESSION_ID, questionId: activeQuestionId });
+        }
+
+        // ── Clue Reveal ──
+        // Track which model to use for judging (set from import page default)
+        let judgeModel = 'llama3.2:latest';
+        // Try to pick up the model from the Ollama models list
+        fetch('/api/games/ollama/models').then(r => r.json()).then(models => {
+            const preferred = ['llama3.2:latest', 'llama3.2', 'llama3:latest', 'llama3'];
+            for (const p of preferred) { if (models.includes(p)) { judgeModel = p; break; } }
+        }).catch(() => { });
+
+        // ── Clue Reveal ──
+        socket.on('clue:reveal', ({ questionId, clue, value, isDailyDouble, categoryName }) => {
+            activeQuestionId = questionId;
+
+            // Flip card for non-host (host already flipped locally)
+            if (!IS_HOST) {
+                const wrap = document.getElementById('cell-' + questionId);
+                if (wrap) {
+                    const back = wrap.querySelector('.clue-cell-back');
+                    if (back) back.textContent = clue || '';
+                    wrap.classList.add('flipped');
+                }
+            }
+
+            document.getElementById('modalValue').textContent =
+                isDailyDouble ? '🌟 DAILY DOUBLE — $' + (ddWagerValue || value || 0).toLocaleString() : '$' + value.toLocaleString();
+            document.getElementById('modalClue').textContent = clue || '(clue not loaded)';
+            document.getElementById('modalCategory').textContent = categoryName || '';
+            document.getElementById('modalAnswer').classList.remove('visible');
+            document.getElementById('modalAnswer').textContent = '';
+
+            // Find my team index
+            const myTeamIndex = sessionData.teams.findIndex(t => t.name === teamName);
+
+            // Answer input section — shown to all players
+            const teamLabel = myTeamIndex >= 0
+                ? `<div style="font-size:0.8rem;color:var(--gray-300);margin-bottom:0.4rem;">Answering as: <strong style="color:${sessionData.teams[myTeamIndex].color}">${escHtml(teamName)}</strong></div>`
+                : '';
+
+            document.getElementById('modalActions').innerHTML = `
+                ${teamLabel}
+                <div class="answer-input-wrap">
+                    <input type="text" id="answerInput" placeholder="Type your answer..."
+                        onkeydown="if(event.key==='Enter') submitAnswer()"
+                        autocomplete="off" autofocus>
+                    <button class="btn btn-gold" onclick="submitAnswer()" id="submitAnswerBtn"
+                        ${myTeamIndex < 0 ? 'disabled title="You are not on a team"' : ''}>
+                        Submit
+                    </button>
+                </div>
+                <div id="judgingMsg" style="display:none;" class="answer-judging-msg">
+                    <div class="spinner"></div> Asking Ollama to judge...
+                </div>
+                ${IS_HOST ? '<button class="btn btn-ghost btn-sm" onclick="skipClue()" style="margin-top:0.5rem;">⏭ Skip</button>' : ''}
+            `;
+            document.getElementById('clueModal').style.display = 'flex';
+            setTimeout(() => { const i = document.getElementById('answerInput'); if (i) i.focus(); }, 100);
+
+            // Unlock buzz button for non-host
+            if (!IS_HOST) {
+                const btn = document.getElementById('buzzBtn');
+                btn.classList.remove('locked', 'buzzed');
+            }
+        });
+
+        // ── Submit answer ──
+        function submitAnswer() {
+            const input = document.getElementById('answerInput');
+            const playerAnswer = input ? input.value.trim() : '';
+            if (!playerAnswer) { toast('Type your answer first!', 'error'); return; }
+
+            const myTeamIndex = sessionData.teams.findIndex(t => t.name === teamName);
+            if (myTeamIndex < 0) { toast('You are not on a team', 'error'); return; }
+
+            // Disable input while judging
+            if (input) input.disabled = true;
+            const submitBtn = document.getElementById('submitAnswerBtn');
+            if (submitBtn) submitBtn.disabled = true;
+
+            socket.emit('answer:submit', {
+                sessionId: SESSION_ID,
+                teamIndex: myTeamIndex,
+                playerAnswer,
+                model: judgeModel
+            });
+        }
+
+        // ── Ollama is judging ──
+        socket.on('answer:judging', ({ teamIndex, teamName: tn }) => {
+            const msg = document.getElementById('judgingMsg');
+            if (msg) {
+                msg.style.display = 'flex';
+                msg.innerHTML = `<div class="spinner"></div> Ollama is judging <strong>${escHtml(tn)}</strong>'s answer...`;
+            }
+        });
+
+        function revealAnswer() {
+            // Kept for Daily Double host override; normally Ollama judges
+            let answer = '';
+            for (const cat of gameData.categories) {
+                const q = cat.questions.find(q => q.id === activeQuestionId);
+                if (q) { answer = q.answer; break; }
+            }
+            document.getElementById('modalAnswer').textContent = `Answer: ${answer}`;
+            document.getElementById('modalAnswer').classList.add('visible');
+        }
+
+        function judgeAnswer(teamIndex, correct) {
+            const wager = ddWagerValue;
+            socket.emit('answer:judge', { sessionId: SESSION_ID, teamIndex, correct, wager });
+            ddWagerValue = null;
+            ddTeamIndex = null;
+        }
+
+        function skipClue() {
+            socket.emit('clue:skip', { sessionId: SESSION_ID });
+        }
+
+        socket.on('answer:result', ({ questionId, answer, correct, feedback, teamIndex, teamName: tn, teams, boardState, questionAnswered }) => {
+            // Show result in modal before closing
+            const judgingMsg = document.getElementById('judgingMsg');
+            if (judgingMsg) judgingMsg.style.display = 'none';
+
+            const resultClass = correct ? 'result-correct' : 'result-wrong';
+            const resultIcon = correct ? '✅' : '❌';
+            const resultHtml = `<div class="${resultClass}">${resultIcon} ${escHtml(feedback || (correct ? 'Correct!' : 'Wrong!'))}</div>`;
+            document.getElementById('modalAnswer').innerHTML = resultHtml;
+            document.getElementById('modalAnswer').classList.add('visible');
+
+            const actionsEl = document.getElementById('modalActions');
+            if (actionsEl) actionsEl.innerHTML = '';
+
+            activeQuestionId = null;
+            sessionData.teams = teams;
+            sessionData.board_state = boardState;
+            renderScores(teams);
+
+            // Update the card back to show answeredBy, unflip, mark answered
+            const cell = document.getElementById('cell-' + questionId);
+            if (cell) {
+                const back = cell.querySelector('.clue-cell-back');
+                if (back) back.textContent = tn ? `${tn} ${correct ? '✅' : '❌'}` : '—';
+                // Keep flipped briefly then mark answered (only if question is answered)
+                if (questionAnswered) {
+                    setTimeout(() => {
+                        cell.classList.remove('flipped');
+                        cell.classList.add('answered');
+                    }, 1800);
+                }
+            }
+
+            // Close modal after showing result (only if question is answered or correct)
+            if (questionAnswered || correct) {
+                setTimeout(() => {
+                    document.getElementById('clueModal').style.display = 'none';
+                    renderBoard(gameData, boardState, IS_HOST);
+                }, 2200);
+            }
+
+            const sign = correct ? '+' : '±';
+            toast(`${resultIcon} ${tn}: ${escHtml(feedback || '')}`, correct ? 'success' : 'error');
+
+            // Check if all answered
+            const allDone = Object.values(boardState).every(s => s.answered);
+            if (IS_HOST && allDone) {
+                document.getElementById('finalJeopardyBtn').style.display = '';
+                toast('Board complete! Ready for Final Jeopardy.');
+            }
+        });
+
+        // Handle when an answer is wrong but more teams can try
+        socket.on('answer:wrong_next', ({ questionId, teamIndex, teamName: tn, nextTeams }) => {
+            const judgingMsg = document.getElementById('judgingMsg');
+            if (judgingMsg) judgingMsg.style.display = 'none';
+
+            // Show wrong answer feedback
+            const resultHtml = `<div class="result-wrong">❌ Wrong! Next team's turn...</div>`;
+            document.getElementById('modalAnswer').innerHTML = resultHtml;
+            document.getElementById('modalAnswer').classList.add('visible');
+
+            // Re-enable input after a brief delay
+            setTimeout(() => {
+                const input = document.getElementById('answerInput');
+                if (input) {
+                    input.disabled = false;
+                    input.value = '';
+                    input.focus();
+                }
+                const submitBtn = document.getElementById('submitAnswerBtn');
+                if (submitBtn) submitBtn.disabled = false;
+
+                // Clear the result message
+                document.getElementById('modalAnswer').classList.remove('visible');
+                document.getElementById('modalAnswer').innerHTML = '';
+            }, 1500);
+
+            toast(`${tn} was wrong. Next team, it's your turn!`, 'error');
+        });
+
+        socket.on('clue:skipped', ({ questionId, answer, boardState }) => {
+            document.getElementById('clueModal').style.display = 'none';
+            activeQuestionId = null;
+            sessionData.board_state = boardState;
+            renderBoard(gameData, boardState, IS_HOST);
+            toast(`Skipped. Answer: ${answer}`);
+
+            const allDone = Object.values(boardState).every(s => s.answered);
+            if (IS_HOST && allDone) {
+                document.getElementById('finalJeopardyBtn').style.display = '';
+            }
+        });
+
+        // ── Buzz ──
+        function buzz() {
+            const btn = document.getElementById('buzzBtn');
+            if (btn.classList.contains('locked')) return;
+            btn.classList.add('buzzed');
+            socket.emit('buzz', { sessionId: SESSION_ID });
+        }
+
+        socket.on('buzz:winner', ({ socketId, teamName: tn }) => {
+            const myBuzz = socketId === socket.id;
+            toast(myBuzz ? '🔔 You buzzed first!' : `🔔 ${tn} buzzed in!`, myBuzz ? 'success' : '');
+            const btn = document.getElementById('buzzBtn');
+            btn.classList.add('locked');
+
+            // Highlight winning team chip
+            document.querySelectorAll('.score-chip').forEach((el, i) => {
+                if (sessionData.teams[i]?.name === tn) el.classList.add('buzzing');
+            });
+            setTimeout(() => document.querySelectorAll('.score-chip').forEach(el => el.classList.remove('buzzing')), 3000);
+        });
+
+        // ── Players ──
+        socket.on('player:joined', ({ teamName: tn }) => toast(`${tn} joined!`, 'success'));
+        socket.on('player:left', ({ teamName: tn }) => toast(`${tn} left`));
+
+        // ── Final Jeopardy ──
+        function beginFinalJeopardy() {
+            // Get a Final Jeopardy from the first category
+            const cat = gameData.categories[0];
+            // We stored the FJ in the session; for now prompt host to type one
+            showFinalJeopardySetup();
+        }
+
+        function showFinalJeopardySetup() {
+            document.getElementById('finalContent').innerHTML = `
+        <h2 style="color:var(--gold); margin-bottom:1.5rem;">🏆 Final Jeopardy Setup</h2>
+        <p style="color:var(--gray-300); margin-bottom:1rem;">Enter the Final Jeopardy clue and answer:</p>
+        <div class="form-group">
+          <label>Category</label>
+          <input id="fjCat" type="text" placeholder="e.g. U.S. History" value="${escHtml(gameData.categories[0]?.name || '')}">
+        </div>
+        <div class="form-group">
+          <label>Clue</label>
+          <textarea id="fjClue" rows="3" placeholder="The Final Jeopardy clue..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Answer</label>
+          <input id="fjAnswer" type="text" placeholder="Correct answer">
+        </div>
+        <button class="btn btn-gold btn-lg" onclick="sendFinalJeopardy()">Start Final Jeopardy</button>
+      `;
+            document.getElementById('finalModal').style.display = 'flex';
+        }
+
+        function sendFinalJeopardy() {
+            const clue = document.getElementById('fjClue').value.trim();
+            const answer = document.getElementById('fjAnswer').value.trim();
+            if (!clue || !answer) { toast('Enter clue and answer', 'error'); return; }
+            socket.emit('final:start', { sessionId: SESSION_ID, question: clue, answer });
+        }
+
+        socket.on('final:begin', ({ question }) => {
+            finalPhase = 'wager';
+            sessionData.final_question = question;
+            showFinalWager(question);
+        });
+
+        function showFinalWager(question) {
+            const teams = sessionData.teams;
+            const myTeam = teams.find(t => t.name === teamName);
+            const myIndex = teams.findIndex(t => t.name === teamName);
+
+            document.getElementById('finalContent').innerHTML = `
+        <div class="final-jeopardy">
+          <div class="fj-category">🏆 FINAL JEOPARDY</div>
+          <p style="color:var(--gray-300); margin-bottom:2rem;">Enter your wager. You can wager up to your current score (min $0).</p>
+          <div class="wager-input-grid" id="wagerGrid">
+            ${teams.map((t, i) => `
+              <div class="wager-card" id="wager-card-${i}">
+                <div class="team-name" style="color:${t.color}">${escHtml(t.name)}</div>
+                <div class="team-score">Score: $${(t.score || 0).toLocaleString()}</div>
+                ${t.name === teamName ? `
+                  <input type="number" id="myWager" placeholder="Your wager"
+                    min="0" max="${Math.max(0, t.score || 0)}" style="text-align:center;">
+                  <button class="btn btn-gold btn-sm" style="margin-top:0.5rem;" onclick="submitWager(${i})">Lock In</button>
+                ` : `<div class="wager-submitted" id="wager-status-${i}">Waiting...</div>`}
+              </div>`).join('')}
+          </div>
+        </div>`;
+            document.getElementById('finalModal').style.display = 'flex';
+        }
+
+        function submitWager(teamIndex) {
+            const wager = parseInt(document.getElementById('myWager').value);
+            if (isNaN(wager) || wager < 0) { toast('Enter a valid wager', 'error'); return; }
+            socket.emit('final:wager', { sessionId: SESSION_ID, teamIndex, wager });
+            document.querySelector(`#wager-card-${teamIndex} button`).disabled = true;
+            document.querySelector(`#wager-card-${teamIndex} button`).textContent = '✅ Locked';
+        }
+
+        socket.on('final:wager-received', ({ teamIndex }) => {
+            const el = document.getElementById(`wager-status-${teamIndex}`);
+            if (el) el.textContent = '✅ Wager locked';
+        });
+
+        socket.on('final:answer-received', ({ teamIndex }) => {
+            const el = document.getElementById(`answer-status-${teamIndex}`);
+            if (el) el.textContent = '✅ Answer submitted';
+        });
+
+        socket.on('final:begin', ({ question }) => {
+            // After all wagers, show the clue and answer inputs
+            // This second handler triggers when host says "show clue"
+        });
+
+        // Host triggers clue reveal for final
+        // (For simplicity, wager phase auto-transitions to answer after 30s or host click)
+        function showFinalClue() {
+            const teams = sessionData.teams;
+            const myIndex = teams.findIndex(t => t.name === teamName);
+            document.getElementById('finalContent').innerHTML = `
+        <div class="final-jeopardy">
+          <div class="fj-category">🏆 FINAL JEOPARDY</div>
+          <div style="background:rgba(0,0,0,0.3); border-radius:12px; padding:1.5rem; margin:1.5rem 0; font-size:1.3rem; line-height:1.6;">
+            ${escHtml(sessionData.final_question)}
+          </div>
+          <div class="wager-input-grid">
+            ${teams.map((t, i) => `
+              <div class="wager-card" id="answer-card-${i}">
+                <div class="team-name" style="color:${t.color}">${escHtml(t.name)}</div>
+                ${t.name === teamName ? `
+                  <input type="text" id="myAnswer" placeholder="Your answer...">
+                  <button class="btn btn-gold btn-sm" style="margin-top:0.5rem;" onclick="submitFinalAnswer(${i})">Submit</button>
+                ` : `<div class="wager-submitted" id="answer-status-${i}">Waiting...</div>`}
+              </div>`).join('')}
+          </div>
+          ${IS_HOST ? `<button class="btn btn-gold" style="margin-top:1rem;" onclick="revealFinalAnswers()">Reveal All Answers</button>` : ''}
+        </div>`;
+        }
+
+        function submitFinalAnswer(teamIndex) {
+            const answer = document.getElementById('myAnswer').value.trim();
+            if (!answer) { toast('Enter your answer', 'error'); return; }
+            socket.emit('final:answer', { sessionId: SESSION_ID, teamIndex, answer });
+            document.querySelector(`#answer-card-${teamIndex} button`).disabled = true;
+            document.querySelector(`#answer-card-${teamIndex} button`).textContent = '✅ Submitted';
+        }
+
+        function revealFinalAnswers() {
+            const teams = sessionData.teams;
+            // Host marks each team correct/wrong
+            document.getElementById('finalContent').innerHTML = `
+        <div class="final-jeopardy">
+          <div class="fj-category">🏆 RESULTS</div>
+          <div id="finalJudgeGrid" class="wager-input-grid"></div>
+          <button class="btn btn-gold btn-lg" style="margin-top:1.5rem;" onclick="finalizeFinal()">Show Winner!</button>
+        </div>`;
+
+            // This would show collected answers for judging - simplified for now
+        }
+
+        function finalizeFinal() {
+            socket.emit('final:reveal', { sessionId: SESSION_ID, judgements: [] });
+        }
+
+        socket.on('game:end', ({ teams, winner }) => {
+            document.getElementById('finalModal').style.display = 'none';
+            document.getElementById('winnerName').textContent = winner;
+            document.getElementById('finalScores').innerHTML = teams
+                .sort((a, b) => b.score - a.score)
+                .map((t, i) => `
+          <div style="display:flex; justify-content:space-between; padding:0.75rem 1rem;
+            background:${i === 0 ? 'rgba(255,215,0,0.1)' : 'var(--glass)'}; border-radius:8px; margin-bottom:0.5rem;">
+            <span style="color:${t.color}; font-weight:700;">${i === 0 ? '🥇' : ''}${escHtml(t.name)}</span>
+            <span style="color:var(--gold);">$${(t.score || 0).toLocaleString()}</span>
+          </div>`).join('');
+            document.getElementById('winnerModal').style.display = 'flex';
+        });
+    </script>
+</body>
+
+</html>
